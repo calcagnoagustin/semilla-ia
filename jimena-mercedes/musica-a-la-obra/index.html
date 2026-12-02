@@ -39,18 +39,16 @@ section{padding-block:60px}
 .ctabox p b{color:var(--tinta)}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2a2622}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.8) 78%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
-.hero .eti{color:#fff;opacity:.92}
-.hero h1{font-size:clamp(50px,12vw,104px);line-height:.95;letter-spacing:-1px;margin:0 0 14px}
-.hero .baj{font-size:clamp(18px,2.4vw,22px);line-height:1.42;max-width:560px;margin:0 0 22px}
+.hero{background:var(--fondo);padding:28px 0 52px}
+.hero .grid{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(48px,11vw,92px);line-height:.98;letter-spacing:-1px;margin:0 0 16px}
+.hero .baj{font-size:clamp(18px,2.2vw,21px);line-height:1.45;color:#33313B;max-width:520px;margin:0 0 20px}
 .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-.hero .chips span{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.hero .chips span{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--acento2);color:#4A2C1B}
 .hero .bts{display:grid;gap:10px}
-.hero .bt.s{border-color:rgba(255,255,255,.7)}
-
+.hero .bt.s{color:var(--tinta);border-color:var(--linea);background:var(--papel)}
+.hero .vid{position:relative;width:min(78%,340px);margin:0 auto;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#2a2622;box-shadow:0 30px 60px -28px rgba(60,30,10,.55)}
+.hero .vid video,.hero .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* testimonios */
 .tes{background:var(--tinta);color:#F6F1E9}
 .tes .eti{color:#E3B796}.tes .lead{color:#D9D2C7}
@@ -77,8 +75,12 @@ section{padding-block:60px}
 .paso p{color:var(--suave);font-size:15.5px;line-height:1.5;margin-top:4px}
 .paso.cero .n{background:var(--acento2);color:var(--acento)}
 
-.fotot{margin-top:26px;border-radius:18px;overflow:hidden;aspect-ratio:4/3}.fotot img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
-@media(min-width:820px){.fotot{aspect-ratio:21/9}}
+.obras{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+.ob{text-decoration:none;color:inherit;display:flex;flex-direction:column;background:var(--papel);border:1px solid var(--linea);border-radius:16px;overflow:hidden}
+.ob .im{aspect-ratio:4/5;overflow:hidden}.ob .im img{width:100%;height:100%;object-fit:cover;object-position:center 55%;transition:transform .4s}
+.ob:hover .im img{transform:scale(1.04)}
+.ob .tx{padding:12px 14px 14px}.ob b{display:block;font-size:16px}.ob small{display:block;color:var(--suave);font-size:14px;line-height:1.4;margin-top:2px}
+@media(min-width:820px){.obras{grid-template-columns:repeat(4,1fr);gap:16px}}
 /* incluye */
 .incluye{background:var(--papel);border-block:1px solid var(--linea)}
 .incl{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
@@ -149,7 +151,9 @@ footer a{color:var(--suave)}
 
 @media(min-width:820px){
   section{padding-block:88px}
-  .hero{min-height:92vh}
+  .hero{padding:64px 0}
+  .hero .grid{grid-template-columns:1.25fr .75fr;gap:48px}
+  .hero .vid{width:100%;max-width:380px;max-height:82vh;margin:0 0 0 auto}
   .hero .bts{display:flex;flex-wrap:wrap}
   .vt{flex-basis:240px}
   .carril{margin-inline:0;padding-inline:0}
@@ -167,17 +171,18 @@ footer a{color:var(--suave)}
 </head>
 <body>
 <header class="hero" id="top">
-  <img class="poster" src="img/fondo.jpg" alt="">
-  <video id="fondo" src="v/fondo.mp4" poster="img/fondo.jpg" autoplay muted loop playsinline preload="auto"></video>
-  <div class="wrap">
-    <p class="eti">Taller de pintura intuitiva</p>
-    <h1>Música a la Obra</h1>
-    <p class="baj">Elegís la música que te emociona y la llevamos al lienzo. En 4 encuentros te llevás tu propia obra terminada.</p>
-    <div class="chips"><span>No necesitás saber pintar</span><span>Materiales y bastidor incluidos</span><span>Grupos reducidos</span></div>
-    <div class="bts">
-      <a class="bt wa wa-link" data-msg="¡Hola Jimena! Quiero reservar mi lugar en Música a la Obra." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.7l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></svg>Reservá tu lugar por WhatsApp</a>
-      <a class="bt s" href="#testimonios">Ver cómo lo vivieron</a>
+  <div class="wrap grid">
+    <div>
+      <p class="eti">Taller de pintura intuitiva</p>
+      <h1>Música a la Obra</h1>
+      <p class="baj">Elegís la música que te emociona y la llevamos al lienzo. En 4 encuentros te llevás tu propia obra terminada.</p>
+      <div class="chips"><span>No necesitás saber pintar</span><span>Materiales y bastidor incluidos</span><span>Grupos reducidos</span></div>
+      <div class="bts">
+        <a class="bt wa wa-link" data-msg="¡Hola Jimena! Quiero reservar mi lugar en Música a la Obra." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.7l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></svg>Reservá tu lugar por WhatsApp</a>
+        <a class="bt s" href="#testimonios">Ver cómo lo vivieron</a>
+      </div>
     </div>
+    <div class="vid"><img src="img/fondo.jpg" alt=""><video id="fondo" src="v/fondo.mp4" poster="img/fondo.jpg" autoplay muted loop playsinline preload="auto"></video></div>
   </div>
 </header>
 
@@ -202,12 +207,24 @@ footer a{color:var(--suave)}
   </div>
 </section>
 
+<section class="crearon">
+  <div class="wrap">
+    <p class="eti">Lo que crearon</p>
+    <h2>Cada una encontró su propia obra</h2>
+    <div class="obras">
+      <a class="ob" href="https://www.instagram.com/reel/De4KhfaoQqg/" target="_blank" rel="noopener"><div class="im"><img src="../img/t-monica.jpg" alt="Mónica con su obra" loading="lazy"></div><div class="tx"><b>Mónica</b><small>Eligió el tango de Piazzolla y volvió a elegir el taller.</small></div></a>
+      <a class="ob" href="https://www.instagram.com/reel/DdMCHHOohDD/" target="_blank" rel="noopener"><div class="im"><img src="../img/t-claudia.jpg" alt="Claudia con su obra" loading="lazy"></div><div class="tx"><b>Claudia</b><small>Encontró su inspiración en la bossa nova.</small></div></a>
+      <a class="ob" href="https://www.instagram.com/reel/DdJWGQaIpuN/" target="_blank" rel="noopener"><div class="im"><img src="../img/t-valeria.jpg" alt="Valeria con su obra" loading="lazy"></div><div class="tx"><b>Valeria</b><small>Cuenta cómo vivió los 4 encuentros.</small></div></a>
+      <a class="ob" href="https://www.instagram.com/reel/DdjJZ_5Iqy2/" target="_blank" rel="noopener"><div class="im"><img src="../img/t-lorena.jpg" alt="Lorena con su obra" loading="lazy"></div><div class="tx"><b>Lorena</b><small>Vino a la experiencia de una tarde y volvió a terminar su obra.</small></div></a>
+    </div>
+  </div>
+</section>
+
 <section class="recorrido">
   <div class="wrap">
     <p class="eti">Cómo es</p>
     <h2>4 encuentros para pintar lo que suena</h2>
     <p class="lead">Un laboratorio creativo donde la música es la protagonista y vos la transformás en color, manchas, texturas y gestos.</p>
-    <div class="fotot"><img src="img/taller.jpg" alt="Alumnas pintando en el taller de Música a la Obra" loading="lazy"></div>
     <ol class="pasos">
       <li class="paso cero"><span class="n">♪</span><div><h3>Elegís tu música</h3><p>Preparo playlists con distintos paisajes sonoros para que elijas la que más te movilice, te emocione o te traiga un recuerdo. Desde ahí empieza todo.</p></div></li>
       <li class="paso"><span class="n">1</span><div><h3>Ritmo</h3><p>Con distintos estilos musicales exploramos tu gestualidad: líneas, manchas y movimiento. Primer acercamiento al bastidor.</p></div></li>
