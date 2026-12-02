@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /i18n/
+
+Sitemap: https://sinfronterasduo.com/sitemap.xml
