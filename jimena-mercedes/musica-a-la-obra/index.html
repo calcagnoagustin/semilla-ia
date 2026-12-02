@@ -49,6 +49,8 @@ section{padding-block:60px}
 .hero .bt.s{color:var(--tinta);border-color:var(--linea);background:var(--papel)}
 .hero .vid{position:relative;width:min(78%,340px);margin:0 auto;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#2a2622;box-shadow:0 30px 60px -28px rgba(60,30,10,.55)}
 .hero .vid video,.hero .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .son{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--tinta);font:700 15px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);white-space:nowrap}
+.hero .son svg{width:20px;height:20px;flex:none}
 /* testimonios */
 .tes{background:var(--tinta);color:#F6F1E9}
 .tes .eti{color:#E3B796}.tes .lead{color:#D9D2C7}
@@ -182,7 +184,7 @@ footer a{color:var(--suave)}
         <a class="bt s" href="#testimonios" data-e="103">Ver cómo lo vivieron</a>
       </div>
     </div>
-    <div class="vid"><img src="img/fondo.jpg" alt="" data-e="95"><video id="fondo" src="v/fondo.mp4" poster="img/fondo.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+    <div class="vid"><img src="img/fondo.jpg" alt="" data-e="95"><video id="fondo" src="v/fondo.mp4" poster="img/fondo.jpg" autoplay muted loop playsinline preload="auto"></video><button class="son" id="son" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Escuchar con sonido</span></button></div>
   </div>
 </header>
 
@@ -338,13 +340,17 @@ footer a{color:var(--suave)}
   function upd(){barra.classList.toggle('ver',!vh&&!vc)}
   new IntersectionObserver(function(e){vh=e[0].isIntersecting;upd()}).observe(hero);
   new IntersectionObserver(function(e){vc=e[0].isIntersecting;upd()}).observe(cierre);
+  // video del hero: arranca mudo (los navegadores no dejan sonido automático); el botón lo activa
+  var fv=document.getElementById('fondo'),sb=document.getElementById('son');
+  function sonido(){ if(fv.muted){fv.muted=false;fv.currentTime=0;fv.play();sb.querySelector('span').textContent='Silenciar'} else {fv.muted=true;sb.querySelector('span').textContent='Escuchar con sonido'} }
+  sb.addEventListener('click',sonido); fv.addEventListener('click',sonido);
   // videos de testimonios: uno por vez, con sonido
   var vids=document.querySelectorAll('.vt');
   vids.forEach(function(f){
     var v=f.querySelector('video');
     f.querySelector('.cuadro').addEventListener('click',function(){
       if(v.paused){
-        vids.forEach(function(o){if(o!==f){o.querySelector('video').pause();o.classList.remove('on')}});
+        vids.forEach(function(o){if(o!==f){o.querySelector('video').pause();o.classList.remove('on')}});if(!fv.muted){fv.muted=true;sb.querySelector('span').textContent='Escuchar con sonido'}
         v.muted=false;v.play();f.classList.add('on');
       }else{v.pause();f.classList.remove('on')}
     });
