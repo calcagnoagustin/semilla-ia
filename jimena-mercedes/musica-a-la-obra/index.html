@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Música a la Obra · Taller de pintura intuitiva con música en Paternal, CABA</title>
+<meta name="description" content="Taller de pintura intuitiva inspirado en la música que vos elegís. 4 encuentros presenciales en Paternal, CABA, con materiales y bastidor incluidos. No necesitás experiencia previa. Con Jimena Mercedes.">
+<meta property="og:title" content="Música a la Obra · Pintá lo que suena">
+<meta property="og:description" content="4 encuentros para llevar al lienzo la música que te emociona. Materiales y bastidor incluidos. Paternal, CABA.">
+<meta property="og:image" content="https://semillaia.com/jimena-mercedes/musica-a-la-obra/img/gustavo-jime.jpg">
+<meta property="og:url" content="https://semillaia.com/jimena-mercedes/musica-a-la-obra/">
+<meta property="og:site_name" content="Jimena Mercedes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://semillaia.com/jimena-mercedes/musica-a-la-obra/">
+<meta name="theme-color" content="#7A482D">
+<link rel="icon" href="../img/avatar.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Música a la Obra","description":"Taller de pintura intuitiva a partir de la música. 4 encuentros presenciales con materiales y bastidor incluidos.","provider":{"@type":"Person","name":"Jimena Mercedes","url":"https://semillaia.com/jimena-mercedes/","sameAs":["https://instagram.com/jimenamercedes.art"]},"offers":{"@type":"Offer","price":"140000","priceCurrency":"ARS"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"onsite","location":{"@type":"Place","name":"Paternal, CABA","address":"Paternal, Ciudad Autónoma de Buenos Aires"}}}</script>
+<style>
+:root{--fondo:#F6F1E9;--papel:#FFFDF8;--tinta:#1C1B22;--suave:#5D5A66;--acento:#7A482D;--acento2:#EADBCB;--linea:#E6DECF;--wa:#1FA855}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0;background:var(--fondo);color:var(--tinta);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:inherit}img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,6vw,46px);line-height:1.05}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+section{padding-block:60px}
+.eti{font:700 12px/1 Inter,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--acento);margin:0 0 14px}
+.lead{font-size:clamp(18px,2.2vw,20px);line-height:1.5;color:#33313B;max-width:640px;margin-top:16px}
+
+/* botones */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;font:700 17px/1.2 Inter,sans-serif;text-decoration:none;text-align:center}
+.bt svg{width:22px;height:22px;flex:none}
+.bt.wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px -10px rgba(31,168,85,.7)}.bt.wa:hover{background:#178F47}
+.bt.s{background:transparent;color:inherit;border:1.5px solid currentColor;font-weight:600}
+.bt.full{width:100%}
+.ctabox{margin-top:34px;background:var(--papel);border:1px solid var(--linea);border-radius:20px;padding:22px 20px;text-align:center}
+.ctabox p{font-size:16px;color:var(--suave);margin-bottom:14px}
+.ctabox p b{color:var(--tinta)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2a2622}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.8) 78%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+.hero .eti{color:#fff;opacity:.92}
+.hero h1{font-size:clamp(50px,12vw,104px);line-height:.95;letter-spacing:-1px;margin:0 0 14px}
+.hero .baj{font-size:clamp(18px,2.4vw,22px);line-height:1.42;max-width:560px;margin:0 0 22px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.hero .chips span{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.hero .bts{display:grid;gap:10px}
+.hero .bt.s{border-color:rgba(255,255,255,.7)}
+
+/* testimonios */
+.tes{background:var(--tinta);color:#F6F1E9}
+.tes .eti{color:#E3B796}.tes .lead{color:#D9D2C7}
+.carril{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,env(safe-area-inset-left));margin:28px calc(-1 * max(20px,env(safe-area-inset-left))) 0;padding:0 max(20px,env(safe-area-inset-left)) 8px;scrollbar-width:none}
+.carril::-webkit-scrollbar{display:none}
+.vt{flex:0 0 72%;max-width:300px;scroll-snap-align:start;margin:0}
+.vt .cuadro{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;cursor:pointer}
+.vt video{width:100%;height:100%;object-fit:cover}
+.vt .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));transition:opacity .2s}
+.vt .play i{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.vt .play i svg{width:26px;height:26px;margin-left:4px;fill:var(--tinta)}
+.vt.on .play{opacity:0;pointer-events:none}
+.vt figcaption{padding:12px 2px 0}
+.vt b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.2;color:#fff}
+.vt small{display:block;font-size:14.5px;line-height:1.45;color:#CFC7BB;margin-top:3px}
+.desliza{font-size:13px;color:#A9A196;margin-top:10px}
+.tes .ctabox{background:#2A2830;border-color:#3A3740}.tes .ctabox p{color:#CFC7BB}.tes .ctabox p b{color:#fff}
+
+/* recorrido */
+.pasos{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px;counter-reset:p}
+.paso{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:18px}
+.paso .n{width:48px;height:48px;border-radius:50%;background:var(--acento);color:#fff;display:grid;place-items:center;font:800 20px/1 'Playfair Display',Georgia,serif}
+.paso h3{font-size:22px;line-height:28px;margin-top:10px}
+.paso p{color:var(--suave);font-size:15.5px;line-height:1.5;margin-top:4px}
+.paso.cero .n{background:var(--acento2);color:var(--acento)}
+
+.fotot{margin-top:26px;border-radius:18px;overflow:hidden;aspect-ratio:4/3}.fotot img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+@media(min-width:820px){.fotot{aspect-ratio:21/9}}
+/* incluye */
+.incluye{background:var(--papel);border-block:1px solid var(--linea)}
+.incl{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+.it{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--fondo);border:1px solid var(--linea);border-radius:16px;padding:18px}
+.it .ic{width:44px;height:44px;border-radius:50%;background:var(--acento2);display:grid;place-items:center;color:var(--acento)}
+.it .ic svg{width:24px;height:24px}
+.it h3{font-family:Inter,sans-serif;font-weight:700;font-size:17px;line-height:23px;margin-top:10.5px}
+.it p{color:var(--suave);font-size:15px;line-height:1.5;margin-top:4px}
+
+/* jimena */
+.jime .dos{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+.jime .foto{border-radius:20px;overflow:hidden;aspect-ratio:4/5}
+.jime .foto img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.jime .pie{font-size:13.5px;color:var(--suave);margin-top:8px}
+.jime p.c{margin-top:14px;color:#33313B}
+blockquote{margin:24px 0 0;padding:0 0 0 18px;border-left:3px solid var(--acento);font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:22px;line-height:1.35}
+.jime .mini{display:flex;gap:12px;align-items:center;margin-top:24px;text-decoration:none;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:10px 14px 10px 10px}
+.jime .mini img{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none}
+.jime .mini span{font-size:15px;line-height:1.4}.jime .mini b{display:block}
+
+/* horarios */
+.reserva{background:var(--papel);border-block:1px solid var(--linea)}
+.hor{margin-top:26px;background:var(--fondo);border:1px solid var(--linea);border-radius:18px;padding:20px 18px}
+.hor .lug{color:var(--suave);font-size:15.5px}
+.dias{margin-top:14px;border-top:1px solid var(--linea)}
+.dia{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--linea);align-items:start}
+.dia b{font-weight:700;line-height:40px}
+.dia span{display:flex;flex-wrap:wrap;gap:6px}
+.dia a{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px;border-radius:999px;background:var(--papel);border:1.5px solid var(--linea);font-size:14.5px;font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums;transition:.15s}
+.dia a:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--wa)}
+.dia a:hover{border-color:var(--wa);background:#EEF8F1}
+.hor .nota{font-size:14px;color:var(--suave);margin-top:12px}
+.precio{margin-top:22px;padding-top:18px;border-top:1px solid var(--linea)}
+.precio b{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:44px;line-height:1;color:var(--acento);font-variant-numeric:tabular-nums}
+.precio span{display:block;font-size:16px;line-height:1.45;color:#33313B;margin-top:8px}
+.sena{margin-top:14px;font-size:16px;line-height:1.45;font-weight:600;background:var(--acento2);border-radius:12px;padding:12px 14px}
+.hor .bt{margin-top:18px}
+
+/* tarde */
+.tarde .card{background:var(--tinta);color:#F6F1E9;border-radius:22px;padding:28px 22px}
+.tarde .eti{color:#E3B796}.tarde h2{color:#fff;font-size:clamp(28px,5vw,40px)}
+.tarde p{color:#D9D2C7;margin-top:12px}
+.tarde .bt{margin-top:20px}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--linea)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 24px;gap:12px;align-items:center;padding:18px 0;font-weight:700;font-size:17px;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:400 26px/24px Inter,sans-serif;color:var(--acento);text-align:center}
+.faq details[open] summary:after{content:"–"}
+.faq details p{color:var(--suave);padding:0 0 18px;font-size:16px}
+.faq .lista{margin-top:20px;border-top:1px solid var(--linea)}
+
+/* cierre */
+.cierre{text-align:center;background:var(--acento);color:#fff}
+.cierre h2{color:#fff}.cierre .lead{color:#F3E6DA;margin-inline:auto}
+.cierre .bt{margin-top:26px}
+.cierre .num{margin-top:14px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.9}
+.cierre .otros{margin-top:18px;font-size:15px}.cierre .otros a{color:#fff;opacity:.9}
+footer{text-align:center;color:var(--suave);font-size:13.5px;padding:24px 20px calc(96px + env(safe-area-inset-bottom))}
+footer a{color:var(--suave)}
+
+/* barra fija */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:rgba(255,253,248,.94);backdrop-filter:blur(10px);border-top:1px solid var(--linea);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s}
+.barra.ver{transform:none}
+.barra .tx{flex:1;font-size:13.5px;line-height:1.3;color:var(--suave)}.barra .tx b{display:block;color:var(--tinta);font-size:15px}
+.barra .bt{min-height:48px;padding:0 18px;font-size:16px}
+
+@media(min-width:820px){
+  section{padding-block:88px}
+  .hero{min-height:92vh}
+  .hero .bts{display:flex;flex-wrap:wrap}
+  .vt{flex-basis:240px}
+  .carril{margin-inline:0;padding-inline:0}
+  .pasos{grid-template-columns:repeat(2,1fr)}.paso.cero{grid-column:1/-1}
+  .incl{grid-template-columns:repeat(2,1fr)}
+  .jime .dos{grid-template-columns:.9fr 1.1fr;gap:56px}
+  .hor{padding:28px}
+  .ctabox,.hor .bt.full{max-width:520px;margin-inline:auto}
+  .tarde .card{padding:44px 40px}
+  .barra{left:auto;right:20px;bottom:20px;border:1px solid var(--linea);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 14px 34px -14px rgba(0,0,0,.35)}
+  .barra .tx{flex:none}
+  footer{padding-bottom:28px}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <img class="poster" src="img/fondo.jpg" alt="">
+  <video id="fondo" src="v/fondo.mp4" poster="img/fondo.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="wrap">
+    <p class="eti">Taller de pintura intuitiva</p>
+    <h1>Música a la Obra</h1>
+    <p class="baj">Elegís la música que te emociona y la llevamos al lienzo. En 4 encuentros te llevás tu propia obra terminada.</p>
+    <div class="chips"><span>No necesitás saber pintar</span><span>Materiales y bastidor incluidos</span><span>Grupos reducidos</span></div>
+    <div class="bts">
+      <a class="bt wa wa-link" data-msg="¡Hola Jimena! Quiero reservar mi lugar en Música a la Obra." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.7l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></svg>Reservá tu lugar por WhatsApp</a>
+      <a class="bt s" href="#testimonios">Ver cómo lo vivieron</a>
+    </div>
+  </div>
+</header>
+
+<section class="tes" id="testimonios">
+  <div class="wrap">
+    <p class="eti">Testimonios</p>
+    <h2>Así lo vivieron</h2>
+    <p class="lead">Cada persona eligió su música y encontró su propia obra. Tocá un video para escucharlas.</p>
+    <div class="carril">
+      <figure class="vt"><div class="cuadro"><video src="v/t-gustavo.mp4" poster="img/t-gustavo.jpg" playsinline preload="none"></video><div class="play"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i></div></div><figcaption><b>Gustavo Lutteral</b><small>Muestra cómo su obra empieza a revelar formas.</small></figcaption></figure>
+      <figure class="vt"><div class="cuadro"><video src="v/t-monica.mp4" poster="img/t-monica.jpg" playsinline preload="none"></video><div class="play"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i></div></div><figcaption><b>Mónica</b><small>Eligió a Piazzolla y llevó el tango al lienzo.</small></figcaption></figure>
+      <figure class="vt"><div class="cuadro"><video src="v/t-claudia.mp4" poster="img/t-claudia.jpg" playsinline preload="none"></video><div class="play"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i></div></div><figcaption><b>Claudia</b><small>Encontró su inspiración en la bossa nova.</small></figcaption></figure>
+      <figure class="vt"><div class="cuadro"><video src="v/t-valeria.mp4" poster="img/t-valeria.jpg" playsinline preload="none"></video><div class="play"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i></div></div><figcaption><b>Valeria</b><small>Cuenta cómo vivió los 4 encuentros.</small></figcaption></figure>
+      <figure class="vt"><div class="cuadro"><video src="v/t-monica2.mp4" poster="img/t-monica2.jpg" playsinline preload="none"></video><div class="play"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i></div></div><figcaption><b>Mónica, otra vez</b><small>Volvió a elegir el taller, esta vez con el groove de Stevie Wonder.</small></figcaption></figure>
+      <figure class="vt"><div class="cuadro"><video src="v/t-lorena.mp4" poster="img/t-lorena.jpg" playsinline preload="none"></video><div class="play"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i></div></div><figcaption><b>Lorena</b><small>Vino a la experiencia de una tarde y volvió a terminar su obra.</small></figcaption></figure>
+    </div>
+    <p class="desliza">Deslizá para ver más →</p>
+    <div class="ctabox">
+      <p><b>¿Te imaginás pintando tu canción favorita?</b> Escribime y te cuento qué grupos tienen lugar.</p>
+      <a class="bt wa full wa-link" data-msg="¡Hola Jimena! Vi los testimonios y quiero sumarme a Música a la Obra." href="#">Quiero sumarme</a>
+    </div>
+  </div>
+</section>
+
+<section class="recorrido">
+  <div class="wrap">
+    <p class="eti">Cómo es</p>
+    <h2>4 encuentros para pintar lo que suena</h2>
+    <p class="lead">Un laboratorio creativo donde la música es la protagonista y vos la transformás en color, manchas, texturas y gestos.</p>
+    <div class="fotot"><img src="img/taller.jpg" alt="Alumnas pintando en el taller de Música a la Obra" loading="lazy"></div>
+    <ol class="pasos">
+      <li class="paso cero"><span class="n">♪</span><div><h3>Elegís tu música</h3><p>Preparo playlists con distintos paisajes sonoros para que elijas la que más te movilice, te emocione o te traiga un recuerdo. Desde ahí empieza todo.</p></div></li>
+      <li class="paso"><span class="n">1</span><div><h3>Ritmo</h3><p>Con distintos estilos musicales exploramos tu gestualidad: líneas, manchas y movimiento. Primer acercamiento al bastidor.</p></div></li>
+      <li class="paso"><span class="n">2</span><div><h3>Color</h3><p>Valores, temperatura, contrastes y esfumados, asociando cada recurso con lo que la música te despierta.</p></div></li>
+      <li class="paso"><span class="n">3</span><div><h3>Emoción</h3><p>Las formas empiezan a aparecer y lo espontáneo se transforma en decisiones propias sobre la obra.</p></div></li>
+      <li class="paso"><span class="n">4</span><div><h3>Texturas</h3><p>Materia, chorreados y capas para cerrar el proceso. Te llevás tu obra terminada.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="incluye">
+  <div class="wrap">
+    <p class="eti">Qué incluye</p>
+    <h2>Venís con las ganas. Lo demás está.</h2>
+    <div class="incl">
+      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="1"/><path d="M8 21l2-5M16 21l-2-5M12 3V1.5"/></svg></span><div><h3>Bastidor de 45 × 60 cm</h3><p>De excelente calidad, marca Di Mola, para que te lleves tu obra.</p></div></div>
+      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-1-1.6-1-2.6 1-1.4 2.2-1.4H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></span><div><h3>Todos los materiales</h3><p>Acrílicos, pinceles, espátulas, marcadores, óleo pastel, gesso, lápices acuarelables, carbonilla, papel de 300 g, tinta china y delantal.</p></div></div>
+      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><div><h3>La música como punto de partida</h3><p>Cada encuentro es una invitación a escuchar y transformar el sonido en obra.</p></div></div>
+      <div class="it"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/></svg></span><div><h3>Grupos reducidos</h3><p>Acompañamiento personalizado en un taller cálido y creativo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="jime">
+  <div class="wrap dos">
+    <div><div class="foto"><img src="img/gustavo-jime.jpg" alt="Jimena Mercedes junto a Gustavo Lutteral y su obra en el taller" loading="lazy"></div><p class="pie">Con Gustavo Lutteral y su obra, en el taller.</p></div>
+    <div>
+      <p class="eti">Quién te acompaña</p>
+      <h2>Jimena Mercedes</h2>
+      <p class="c">Soy artista visual y cantante. Como cantante descubrí que muchas de las emociones que encontraba en la música también aparecían cuando pintaba. De esa búsqueda nació Música a la Obra.</p>
+      <p class="c">No hace falta saber pintar. Solo tener ganas de experimentar y dejar que la música guíe el proceso.</p>
+      <blockquote>La música deja de sonar, pero sigue resonando en la obra.</blockquote>
+      <a class="mini" href="https://www.instagram.com/reel/DfriWTOIOYF/" target="_blank" rel="noopener"><img src="img/atp.jpg" alt="" loading="lazy"><span><b>Escuchá la charla en ATP Stream</b>Gustavo Lutteral me entrevistó sobre Música a la Obra.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="reserva" id="reservar">
+  <div class="wrap">
+    <p class="eti">Días, horarios y precio</p>
+    <h2>Elegí tu horario y reservá</h2>
+    <p class="lead">Tocá el horario que te queda mejor y me escribís directo por WhatsApp.</p>
+    <div class="hor">
+      <p class="lug">Paternal, CABA. Cerca de Juan B. Justo y Boyacá, a 10 minutos de Villa Crespo. 4 encuentros de 2 horas, una vez por semana.</p>
+      <div class="dias">
+        <div class="dia"><b>Lunes</b><span><a class="wa-link" data-msg="¡Hola Jimena! Quiero reservar Música a la Obra los lunes de 14.30 a 16.30." href="#">14.30 a 16.30</a><a class="wa-link" data-msg="¡Hola Jimena! Quiero reservar Música a la Obra los lunes de 18.30 a 20.30." href="#">18.30 a 20.30</a></span></div>
+        <div class="dia"><b>Martes</b><span><a class="wa-link" data-msg="¡Hola Jimena! Quiero reservar Música a la Obra los martes de 14 a 16." href="#">14 a 16</a><a class="wa-link" data-msg="¡Hola Jimena! Quiero reservar Música a la Obra los martes de 16.15 a 18.15." href="#">16.15 a 18.15</a></span></div>
+        <div class="dia"><b>Jueves</b><span><a class="wa-link" data-msg="¡Hola Jimena! Quiero reservar Música a la Obra los jueves de 14.30 a 16.30." href="#">14.30 a 16.30</a><a class="wa-link" data-msg="¡Hola Jimena! Quiero reservar Música a la Obra los jueves de 17 a 19." href="#">17 a 19</a><a class="wa-link" data-msg="¡Hola Jimena! Quiero reservar Música a la Obra los jueves de 19.30 a 21.30." href="#">19.30 a 21.30</a></span></div>
+        <div class="dia"><b>Sábado</b><span><a class="wa-link" data-msg="¡Hola Jimena! Quiero reservar Música a la Obra los sábados de 11 a 13." href="#">11 a 13</a></span></div>
+      </div>
+      <p class="nota">Los cupos de cada grupo son limitados.</p>
+      <div class="precio"><b>$ 140.000</b><span>El programa completo de 4 encuentros, con todos los materiales y el bastidor incluidos. Podés abonarlo en dos pagos de $ 70.000 con Mercado Pago.</span></div>
+      <p class="sena">Para reservar tu lugar dejá un adelanto de $ 30.000.</p>
+      <a class="bt wa full wa-link" data-msg="¡Hola Jimena! Quiero reservar mi lugar en Música a la Obra. ¿Qué horarios tienen lugar?" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.7l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></svg>Consultar disponibilidad</a>
+    </div>
+  </div>
+</section>
+
+<section class="tarde">
+  <div class="wrap">
+    <div class="card">
+      <p class="eti">¿Querés probar primero?</p>
+      <h2>Experiencia de una tarde</h2>
+      <p>Un encuentro único de 3 horas en Villa Crespo, de 17 a 20 hs, con materiales, bastidor y una pausa de café con algo dulce. Podés venir sola o con alguien que quieras.</p>
+      <a class="bt wa wa-link" data-msg="¡Hola Jimena! Quiero info de la próxima Experiencia de una tarde." href="#">Quiero la próxima fecha</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <p class="eti">Preguntas frecuentes</p>
+    <h2>Lo que más me preguntan</h2>
+    <div class="lista">
+      <details><summary>¿Necesito saber pintar?</summary><p>No. No necesitás experiencia previa, solo ganas de explorar y dejar que la música te guíe.</p></details>
+      <details><summary>¿Tengo que llevar algo?</summary><p>No. Todos los materiales, el bastidor y el delantal están incluidos.</p></details>
+      <details><summary>¿Qué me llevo al final?</summary><p>Tu propia obra terminada, en un bastidor de 45 × 60 cm.</p></details>
+      <details><summary>¿Qué música se usa?</summary><p>La que vos elijas. Te propongo playlists con distintos paisajes sonoros: hubo quien eligió tango, bossa nova o el groove de Stevie Wonder.</p></details>
+      <details><summary>¿Cómo reservo mi lugar?</summary><p>Me escribís por WhatsApp, elegís el día y horario y dejás un adelanto de $ 30.000. El resto lo podés pagar en dos pagos de $ 70.000 con Mercado Pago.</p></details>
+      <details><summary>¿Dónde es?</summary><p>En Paternal, CABA, cerca de Juan B. Justo y Boyacá, a 10 minutos de Villa Crespo. Te paso la dirección cuando reservás.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <h2>Tu música ya está sonando. Falta la obra.</h2>
+    <p class="lead">Escribime por WhatsApp y te cuento qué grupos tienen lugar. Los cupos son limitados.</p>
+    <a class="bt wa wa-link" style="background:#fff;color:var(--acento)" data-msg="¡Hola Jimena! Quiero reservar mi lugar en Música a la Obra." href="#"><svg viewBox="0 0 24 24" fill="#1FA855"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.7l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></svg>Reservá tu lugar</a>
+    <p class="num">WhatsApp +54 9 11 6259-1160</p>
+    <p class="otros"><a href="https://instagram.com/jimenamercedes.art" target="_blank" rel="noopener">@jimenamercedes.art</a> · <a href="../">Obras de Jimena</a></p>
+  </div>
+</section>
+<footer>© 2026 Jimena Mercedes · Hecha con <a href="https://semillaia.com" target="_blank" rel="noopener">SemillaIA</a></footer>
+
+<div class="barra" id="barra">
+  <div class="tx"><b>Música a la Obra</b>Cupos limitados</div>
+  <a class="bt wa wa-link" data-msg="¡Hola Jimena! Quiero reservar mi lugar en Música a la Obra." href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.7l6-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.3z"/></svg>Reservar</a>
+</div>
+
+<script>
+(function(){
+  var NUM='5491162591160';
+  document.querySelectorAll('.wa-link').forEach(function(a){
+    a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(a.dataset.msg||'¡Hola Jimena!');
+    a.target='_blank';a.rel='noopener';
+  });
+  // barra fija: aparece después del hero, se oculta al llegar al cierre
+  var barra=document.getElementById('barra'),hero=document.getElementById('top'),cierre=document.querySelector('.cierre');
+  var vh=false,vc=false;
+  function upd(){barra.classList.toggle('ver',!vh&&!vc)}
+  new IntersectionObserver(function(e){vh=e[0].isIntersecting;upd()}).observe(hero);
+  new IntersectionObserver(function(e){vc=e[0].isIntersecting;upd()}).observe(cierre);
+  // videos de testimonios: uno por vez, con sonido
+  var vids=document.querySelectorAll('.vt');
+  vids.forEach(function(f){
+    var v=f.querySelector('video');
+    f.querySelector('.cuadro').addEventListener('click',function(){
+      if(v.paused){
+        vids.forEach(function(o){if(o!==f){o.querySelector('video').pause();o.classList.remove('on')}});
+        v.muted=false;v.play();f.classList.add('on');
+      }else{v.pause();f.classList.remove('on')}
+    });
+    v.addEventListener('ended',function(){f.classList.remove('on')});
+  });
+})();
+</script>
+<script src="https://semillaredes.com/assets/idioma.js" defer></script>
+</body>
+</html>
