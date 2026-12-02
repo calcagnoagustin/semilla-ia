@@ -87,6 +87,28 @@ h1{font-size:clamp(72px,19vw,112px);line-height:.9;margin:0;color:var(--verde)}
 .gal a{scroll-snap-align:start;aspect-ratio:4/5;overflow:hidden;border-radius:8px;background:#ddd}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gal a:hover img{transform:scale(1.04)}
 @media(min-width:760px){.gal{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);grid-auto-columns:auto;overflow:visible}}
+/* camino */
+.camino{background:var(--papel);padding:72px 0}
+.camino h2{margin:0 0 26px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.st{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:16px}
+.st b{display:block;font-family:'Playfair Display',serif;font-size:30px;font-weight:500;line-height:1.1;color:var(--verde)}
+.st span{font-size:13px;color:var(--suave);line-height:1.3;display:block;margin-top:4px}
+.ahora{display:flex;align-items:center;gap:12px;background:var(--verde);color:#FBF3E6;border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:16px}
+.ahora b{font-weight:600}
+.pulso{width:12px;height:12px;border-radius:50%;background:#F2B47E;flex:none;box-shadow:0 0 0 0 rgba(242,180,126,.7);animation:pul 1.8s infinite}
+@keyframes pul{70%{box-shadow:0 0 0 12px rgba(242,180,126,0)}100%{box-shadow:0 0 0 0 rgba(242,180,126,0)}}
+#mapa{height:460px;border-radius:14px;border:1px solid var(--linea);z-index:0}
+.ref{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--suave)}
+.ref span{display:flex;align-items:center;gap:8px}
+.ref i{display:inline-block;width:26px;height:0;border-top:3px solid var(--cobre)}
+.ref i.l2{border-top:3px dashed var(--verde)}
+.ref i.l3{width:12px;height:12px;border:0;border-radius:50%;background:#F2B47E;box-shadow:0 0 0 3px var(--verde)}
+.nota{font-size:13px;color:var(--suave);margin:10px 0 0}
+.mk{width:10px;height:10px;border-radius:50%;background:var(--cobre);border:2px solid #fff;box-shadow:0 0 0 1px var(--cobre)}
+.mk.f{background:#fff;box-shadow:0 0 0 2px var(--verde)}
+.mk.ya{width:18px;height:18px;background:#F2B47E;border:3px solid var(--verde);animation:pul 1.8s infinite}
+@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}#mapa{height:560px}.camino{padding:96px 0}}
 /* fechas */
 .fechas{background:var(--cobre);color:#FBF3E6;position:relative;overflow:hidden}
 .fechas:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(255,255,255,.08),transparent 40%),radial-gradient(circle at 85% 20%,rgba(0,0,0,.12),transparent 45%)}
@@ -101,6 +123,15 @@ h1{font-size:clamp(72px,19vw,112px);line-height:.9;margin:0;color:var(--verde)}
 #sr-fechas .dia{text-align:center;line-height:1}#sr-fechas .dia b{display:block;font-family:'Playfair Display',serif;font-size:26px;font-weight:500}#sr-fechas .dia small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cobre)}
 #sr-fechas .tit{font-weight:500}#sr-fechas .tit small{display:block;font-weight:400;color:var(--suave);font-size:14px}
 #sr-fechas .lnk{font-size:14px;color:var(--cobre)}
+.aviso{margin-top:22px;padding-top:20px;border-top:1px solid var(--linea);display:grid;gap:10px}
+.aviso .av-t{margin:0 0 4px;font-size:17px;font-weight:500;color:var(--tinta);line-height:1.4}
+.aviso input{font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--linea);border-radius:10px;background:#fff;color:var(--tinta);width:100%;box-sizing:border-box}
+.aviso input:focus{outline:2px solid var(--cobre);border-color:var(--cobre)}
+.aviso button{font:inherit;font-size:15px;font-weight:600;letter-spacing:.04em;padding:14px;border:0;border-radius:10px;background:var(--verde);color:#FBF3E6;cursor:pointer}
+.aviso button:disabled{opacity:.6}
+.aviso .av-m{margin:0;font-size:14px;color:var(--suave);min-height:1.2em}
+.aviso.ok input,.aviso.ok button{display:none}
+.aviso.ok .av-m{font-size:16px;color:var(--verde);font-weight:500}
 .tarjeta .ig{color:var(--cobre)}
 @media(min-width:860px){.fechas .wrap{grid-template-columns:1.1fr .9fr;gap:56px}}
 /* contacto */
@@ -119,9 +150,10 @@ footer .wrap{border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
 footer a{color:inherit}
 @media(min-width:860px){.contacto .wrap{grid-template-columns:1fr 1fr;gap:72px}}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
-<nav data-b="1"><div class="wrap"><a class="logo" href="#" data-e="1">Sin Fronteras <em>Dúo</em></a><ul data-b="2"><li><a href="#duo" data-e="2">El dúo</a></li><li><a href="#musica" data-e="3">Música</a></li><li><a href="#ultimo" data-e="4">Lo último</a></li><li><a href="#fechas" data-e="5">Fechas</a></li><li><a class="pill" href="#contacto" data-e="6">Contacto ↗</a></li></ul><button class="ham" type="button" aria-label="Menú"><span></span></button></div></nav>
+<nav data-b="1"><div class="wrap"><a class="logo" href="#" data-e="1">Sin Fronteras <em>Dúo</em></a><ul data-b="2"><li><a href="#duo" data-e="2">El dúo</a></li><li><a href="#musica" data-e="3">Música</a></li><li><a href="#ultimo" data-e="4">Lo último</a></li><li><a href="#camino" data-e="48">El camino</a></li><li><a href="#fechas" data-e="5">Fechas</a></li><li><a href="#camino">El camino</a></li><li><a class="pill" href="#contacto" data-e="6">Contacto ↗</a></li></ul><button class="ham" type="button" aria-label="Menú"><span></span></button></div></nav>
 
 <header class="hero" data-b="3">
   <div class="wrap">
@@ -205,9 +237,34 @@ footer a{color:inherit}
 </div>
 <!-- /sr-fechas --></div>
       <a class="lnk ig" href="https://instagram.com/sinfronterasduo_" target="_blank" rel="noopener" data-e="37">Consultar agenda en Instagram ↗</a>
+      <form class="aviso" id="aviso" novalidate>
+        <p class="av-t" data-e="49">Dejá tu contacto y te avisamos de nuestras fechas.</p>
+        <input type="email" name="mail" placeholder="Tu mail" autocomplete="email">
+        <input type="tel" name="wa" placeholder="Tu WhatsApp" autocomplete="tel" inputmode="tel">
+        <button type="submit" data-e="50">Avisame</button>
+        <p class="av-m" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
+
+<section class="camino" id="camino" data-b="11">
+  <div class="wrap">
+    <p class="num" data-e="51">El camino</p>
+    <h2 data-e="52">Cantando de pueblo<br><em>en pueblo.</em></h2>
+    <div class="stats">
+      <div class="st"><b data-e="53">+19.000</b><span data-e="54">km recorridos desde 2025</span></div>
+      <div class="st"><b data-e="55">4.400</b><span data-e="56">km por recorrer en diciembre</span></div>
+      <div class="st"><b data-e="57">30</b><span data-e="58">ciudades</span></div>
+      <div class="st"><b data-e="59">4</b><span data-e="60">países</span></div>
+    </div>
+    <div class="ahora"><span class="pulso"></span><span data-e="61">Ahora estamos en <b>Punta del Diablo, Rocha</b> · Uruguay</span></div>
+    <div id="mapa" aria-label="Mapa del recorrido de Sin Fronteras Dúo"></div>
+    <div class="ref"><span data-e="62"><i class="l1"></i>Lo recorrido</span><span data-e="63"><i class="l2"></i>Lo que viene</span><span data-e="64"><i class="l3"></i>Donde estamos</span></div>
+    <p class="nota" data-e="65">Recorrido armado con las fechas y publicaciones del dúo. Los km son aproximados por ruta.</p>
+  </div>
+</section>
+<script>window.SF_RUTA={"pasado": [["Rocha", "Uruguay", "mar 2025", -34.48, -54.33], ["San Javier", "Uruguay", "abr 2025", -32.68, -58.13], ["Andresito", "Uruguay", "abr 2025", -33.06, -56.95], ["Montevideo", "Uruguay", "may 2025", -34.9, -56.16], ["Durazno", "Uruguay", "jul 2025", -33.38, -56.52], ["Salto", "Uruguay", "jul 2025", -31.38, -57.96], ["Atlántida", "Uruguay", "jul 2025", -34.77, -55.76], ["Canelones", "Uruguay", "jul 2025", -34.52, -56.28], ["Tacuarembó", "Uruguay", "ago 2025", -31.71, -55.98], ["Paso de los Toros", "Uruguay", "ago 2025", -32.82, -56.51], ["Montevideo", "Uruguay", "sep 2025", -34.9, -56.16], ["Rivera", "Uruguay", "sep 2025", -30.9, -55.55], ["Sarandí Grande", "Uruguay", "oct 2025", -33.73, -56.33], ["Durazno", "Uruguay", "oct 2025", -33.38, -56.52], ["Castillos", "Uruguay", "oct 2025", -34.2, -53.86], ["Bella Unión", "Uruguay", "oct 2025", -30.26, -57.6], ["Piriápolis", "Uruguay", "dic 2025", -34.86, -55.27], ["Atlántida", "Uruguay", "dic 2025", -34.77, -55.76], ["Punta del Diablo", "Uruguay", "ene 2026", -34.04, -53.55], ["Villa Constitución", "Uruguay", "ene 2026", -31.07, -57.83], ["Punta del Este", "Uruguay", "ene 2026", -34.96, -54.95], ["Río Branco", "Uruguay", "feb 2026", -32.6, -53.38], ["Durazno", "Uruguay", "mar 2026", -33.38, -56.52], ["Belén", "Uruguay", "mar 2026", -30.79, -57.78], ["Buenos Aires", "Argentina", "may 2026", -34.6, -58.38], ["Cochabamba", "Bolivia", "may 2026", -17.39, -66.16], ["Santa Cruz", "Bolivia", "jun 2026", -17.78, -63.18], ["Purmamarca", "Argentina", "jul 2026", -23.74, -65.5], ["Tarija", "Bolivia", "jul 2026", -21.53, -64.73], ["La Paz", "Bolivia", "ago 2026", -16.5, -68.15], ["Cusco", "Perú", "sep 2026", -13.53, -71.97], ["Cochabamba", "Bolivia", "sep 2026", -17.39, -66.16], ["Buenos Aires", "Argentina", "oct 2026", -34.6, -58.38], ["Punta del Diablo", "Uruguay", "nov 2026", -34.04, -53.55]], "futuro": [["Paso de los Toros", "Uruguay", "4 dic", -32.82, -56.51], ["Feliciano", "Argentina", "5 dic", -30.38, -58.75], ["Federación", "Argentina", "6 dic", -30.99, -57.92], ["Chuy", "Uruguay", "12 dic", -33.69, -53.46], ["Cochabamba", "Bolivia", "18 dic", -17.39, -66.16]]};</script>
 
 <section class="contacto" id="contacto" data-b="8">
   <div class="wrap">
@@ -227,6 +284,30 @@ footer a{color:inherit}
 </section>
 <footer data-b="10"><div class="wrap">© 2026 Sin Fronteras Dúo · Hecha con <a href="https://semillaia.com" target="_blank" rel="noopener" data-e="45">SemillaIA</a></div></footer>
 <script>(function(){var n=document.querySelector("nav"),b=n.querySelector(".ham");b.addEventListener("click",function(){n.classList.toggle("abierto")});n.querySelectorAll("ul a").forEach(function(a){a.addEventListener("click",function(){n.classList.remove("abierto")})})})();</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){var el=document.getElementById('mapa');if(!el||!window.L||!window.SF_RUTA)return;var R=SF_RUTA;
+ var m=L.map(el,{scrollWheelZoom:false,tap:true});
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:12}).addTo(m);
+ var p=R.pasado.map(function(x){return[x[3],x[4]]}),hoy=p[p.length-1],f=[hoy].concat(R.futuro.map(function(x){return[x[3],x[4]]}));
+ L.polyline(p,{color:'#B9733F',weight:3,opacity:.85}).addTo(m);
+ L.polyline(f,{color:'#1E3B2F',weight:3,dashArray:'7 8'}).addTo(m);
+ var vis={};R.pasado.forEach(function(x){var k=x[0];if(vis[k])vis[k].f.push(x[2]);else vis[k]={x:x,f:[x[2]]}});
+ Object.keys(vis).forEach(function(k){var v=vis[k];L.marker([v.x[3],v.x[4]],{icon:L.divIcon({className:'',html:'<div class="mk"></div>',iconSize:[10,10]})}).bindPopup('<b>'+k+'</b> · '+v.x[1]+'<br>'+v.f.join(' · ')).addTo(m)});
+ R.futuro.forEach(function(x){L.marker([x[3],x[4]],{icon:L.divIcon({className:'',html:'<div class="mk f"></div>',iconSize:[10,10]})}).bindPopup('<b>'+x[0]+'</b> · '+x[1]+'<br>Próxima fecha: '+x[2]).addTo(m)});
+ var u=R.pasado[R.pasado.length-1];L.marker(hoy,{zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="mk ya"></div>',iconSize:[18,18]})}).bindPopup('<b>Estamos acá</b><br>'+u[0]+' · '+u[1]).addTo(m);
+ m.fitBounds(L.latLngBounds(p.concat(f)),{padding:[24,24]});
+})();
+</script>
+<script>
+(function(){var f=document.getElementById('aviso');if(!f)return;var m=f.querySelector('.av-m'),b=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();var mail=f.mail.value.trim(),wa=f.wa.value.trim();
+ if(!mail&&!wa){m.textContent='Dejá tu mail o tu WhatsApp.';return;}
+ b.disabled=true;m.textContent='Enviando…';
+ fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:'sin-fronteras-duo',mail:mail,wa:wa})})
+ .then(function(r){return r.json()}).then(function(d){b.disabled=false;if(d&&d.ok){f.classList.add('ok');m.textContent='¡Listo! Te avisamos cuando tengamos fechas cerca tuyo.';}else{m.textContent=(d&&d.error)||'No se pudo enviar, probá de nuevo.';}})
+ .catch(function(){b.disabled=false;m.textContent='No se pudo enviar, probá de nuevo.';});});})();
+</script>
 <script src="https://vm.semillaredes.com/web/editor.js" defer></script>
 <script src="https://semillaredes.com/assets/idioma.js" defer></script>
 </body>
