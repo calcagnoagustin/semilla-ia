@@ -87,6 +87,18 @@ h1{font-size:clamp(72px,19vw,112px);line-height:.9;margin:0;color:var(--verde)}
 .gal a{scroll-snap-align:start;aspect-ratio:4/5;overflow:hidden;border-radius:8px;background:#ddd}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gal a:hover img{transform:scale(1.04)}
 @media(min-width:760px){.gal{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);grid-auto-columns:auto;overflow:visible}}
+/* boton mapa hero */
+.vermapa{position:relative;display:inline-flex;align-items:center;gap:12px;padding:9px 18px 9px 9px;margin:0 0 22px;border-radius:999px;background:var(--papel);border:1.5px solid var(--cobre);color:var(--verde);text-decoration:none;font:500 15px/1.2 Lora,serif;overflow:hidden;box-shadow:0 8px 22px -12px rgba(185,115,63,.7);animation:vm-in .7s ease-out both}
+.vermapa:before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:vm-brillo 3.2s ease-in-out infinite}
+.vm-ico{position:relative;width:36px;height:36px;border-radius:50%;background:var(--cobre);color:#FBF3E6;display:grid;place-items:center;flex:none}
+.vm-ico svg{width:19px;height:19px}
+.vm-ico i{position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#F2B47E;border:2px solid var(--papel);animation:pul 1.8s infinite}
+.vm-fl{font-size:18px;color:var(--cobre);animation:vm-fl 1.4s ease-in-out infinite}
+.vermapa:hover{background:#fff}
+@keyframes vm-brillo{0%,55%{left:-60%}100%{left:130%}}
+@keyframes vm-fl{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes vm-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.vermapa,.vermapa:before,.vm-fl,.vm-ico i{animation:none}}
 /* camino */
 .camino{background:var(--papel);padding:72px 0}
 .camino h2{margin:0 0 26px}
@@ -104,7 +116,6 @@ h1{font-size:clamp(72px,19vw,112px);line-height:.9;margin:0;color:var(--verde)}
 .ref i{display:inline-block;width:26px;height:0;border-top:3px solid var(--cobre)}
 .ref i.l2{border-top:3px dashed var(--verde)}
 .ref i.l3{width:12px;height:12px;border:0;border-radius:50%;background:#F2B47E;box-shadow:0 0 0 3px var(--verde)}
-.cam-nota{font-size:13px;color:var(--suave);margin:10px 0 0}
 .mk{width:10px;height:10px;border-radius:50%;background:var(--cobre);border:2px solid #fff;box-shadow:0 0 0 1px var(--cobre)}
 .mk.f{background:#fff;box-shadow:0 0 0 2px var(--verde)}
 .mk.ya{width:18px;height:18px;background:#F2B47E;border:3px solid var(--verde);animation:pul 1.8s infinite}
@@ -123,15 +134,16 @@ h1{font-size:clamp(72px,19vw,112px);line-height:.9;margin:0;color:var(--verde)}
 #sr-fechas .dia{text-align:center;line-height:1}#sr-fechas .dia b{display:block;font-family:'Playfair Display',serif;font-size:26px;font-weight:500}#sr-fechas .dia small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cobre)}
 #sr-fechas .tit{font-weight:500}#sr-fechas .tit small{display:block;font-weight:400;color:var(--suave);font-size:14px}
 #sr-fechas .lnk{font-size:14px;color:var(--cobre)}
-.aviso{margin-top:22px;padding-top:20px;border-top:1px solid var(--linea);display:grid;gap:10px}
-.aviso .av-t{margin:0 0 4px;font-size:17px;font-weight:500;color:var(--tinta);line-height:1.4}
-.aviso input{font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--linea);border-radius:10px;background:#fff;color:var(--tinta);width:100%;box-sizing:border-box}
-.aviso input:focus{outline:2px solid var(--cobre);border-color:var(--cobre)}
-.aviso button{font:inherit;font-size:15px;font-weight:600;letter-spacing:.04em;padding:14px;border:0;border-radius:10px;background:var(--verde);color:#FBF3E6;cursor:pointer}
-.aviso button:disabled{opacity:.6}
-.aviso .av-m{margin:0;font-size:14px;color:var(--suave);min-height:1.2em}
-.aviso.ok input,.aviso.ok button{display:none}
-.aviso.ok .av-m{font-size:16px;color:var(--verde);font-weight:500}
+.aviso{margin-top:26px;max-width:460px}
+.aviso .av-t{margin:0 0 10px;font-size:17px;color:#FBF3E6}
+.av-fila{display:flex;align-items:center;gap:6px;background:#FBF3E6;border-radius:999px;padding:5px 5px 5px 18px;box-shadow:0 10px 26px -14px rgba(0,0,0,.45)}
+.av-fila input{flex:1;min-width:0;font:inherit;font-size:16px;border:0;background:transparent;color:var(--tinta);padding:10px 0;outline:none}
+.av-fila button{flex:none;font:inherit;font-size:15px;font-weight:600;border:0;border-radius:999px;background:var(--verde);color:#FBF3E6;padding:12px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.av-fila button span{transition:transform .2s}.av-fila button:hover span{transform:translateX(3px)}
+.av-fila button:disabled{opacity:.6}
+.aviso .av-m{margin:10px 0 0;font-size:14px;color:#F6E3CF;min-height:1.2em}
+.aviso.ok .av-fila{display:none}
+.aviso.ok .av-m{font-size:17px;color:#FBF3E6;font-weight:500}
 .tarjeta .ig{color:var(--cobre)}
 @media(min-width:860px){.fechas .wrap{grid-template-columns:1.1fr .9fr;gap:56px}}
 /* contacto */
@@ -158,6 +170,7 @@ footer a{color:inherit}
 <header class="hero" data-b="3">
   <div class="wrap">
     <div>
+      <a class="vermapa" href="#camino"><span class="vm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/></svg><i></i></span><span class="vm-tx" data-e="66">Mirá el mapa de nuestro recorrido</span><span class="vm-fl" data-e="67">→</span></a>
       <p class="num" data-e="7">Música popular y folklórica</p>
       <h1 data-e="8">Sin<br>Fronteras<br><em>Dúo</em></h1>
       <div class="rule"></div>
@@ -224,6 +237,11 @@ footer a{color:inherit}
     <div>
       <p class="num" data-e="35">04 / Próximas fechas</p>
       <h2 data-e="36">Nos vemos en el<br><em>próximo pueblo.</em></h2>
+      <form class="aviso" id="aviso" novalidate>
+        <p class="av-t" data-e="68">¿Te avisamos cuando toquemos cerca tuyo?</p>
+        <div class="av-fila"><input type="text" name="dato" placeholder="Tu mail o WhatsApp" autocomplete="email" aria-label="Tu mail o WhatsApp"><button type="submit" data-e="69">Avisame <span>→</span></button></div>
+        <p class="av-m" aria-live="polite"></p>
+      </form>
     </div>
     <div class="tarjeta">
       <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E3B2F" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
@@ -237,13 +255,6 @@ footer a{color:inherit}
 </div>
 <!-- /sr-fechas --></div>
       <a class="lnk ig" href="https://instagram.com/sinfronterasduo_" target="_blank" rel="noopener" data-e="37">Consultar agenda en Instagram ↗</a>
-      <form class="aviso" id="aviso" novalidate>
-        <p class="av-t" data-e="49">Dejá tu contacto y te avisamos de nuestras fechas.</p>
-        <input type="email" name="mail" placeholder="Tu mail" autocomplete="email">
-        <input type="tel" name="wa" placeholder="Tu WhatsApp" autocomplete="tel" inputmode="tel">
-        <button type="submit" data-e="50">Avisame</button>
-        <p class="av-m" aria-live="polite"></p>
-      </form>
     </div>
   </div>
 </section>
@@ -301,8 +312,8 @@ footer a{color:inherit}
 </script>
 <script>
 (function(){var f=document.getElementById('aviso');if(!f)return;var m=f.querySelector('.av-m'),b=f.querySelector('button');
-f.addEventListener('submit',function(e){e.preventDefault();var mail=f.mail.value.trim(),wa=f.wa.value.trim();
- if(!mail&&!wa){m.textContent='Dejá tu mail o tu WhatsApp.';return;}
+f.addEventListener('submit',function(e){e.preventDefault();var v=f.dato.value.trim(),mail='',wa='';if(v.indexOf('@')>-1)mail=v;else wa=v;
+ if(!v){m.textContent='Dejá tu mail o tu WhatsApp.';return;}
  b.disabled=true;m.textContent='Enviando…';
  fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:'sin-fronteras-duo',mail:mail,wa:wa})})
  .then(function(r){return r.json()}).then(function(d){b.disabled=false;if(d&&d.ok){f.classList.add('ok');m.textContent='¡Listo! Te avisamos cuando tengamos fechas cerca tuyo.';}else{m.textContent=(d&&d.error)||'No se pudo enviar, probá de nuevo.';}})
