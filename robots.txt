@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://semillaia.com/sitemap.xml
