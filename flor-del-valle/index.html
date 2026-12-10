@@ -52,7 +52,7 @@ footer{padding:26px 0;color:var(--suave);font-size:13.5px}footer .w{display:flex
 <meta name="twitter:title" content="Flor del Valle · Música medicina">
 <meta name="twitter:description" content="Música medicina, círculos de canto, ceremonias y la formación Método ENCANTARTE.">
 <meta name="twitter:image" content="https://semillaia.com/flor-del-valle/img/hero.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "jobTitle": "Música y terapeuta holística", "name": "Flor del Valle", "url": "https://semillaia.com/flor-del-valle/", "description": "Música medicina, círculos de canto, ceremonias y la formación Método ENCANTARTE.", "image": "https://semillaia.com/flor-del-valle/img/hero.jpg", "sameAs": ["https://open.spotify.com/artist/6NTqq63tyy4MJsQYIOgpdn", "https://www.instagram.com/flordelvalleholistica"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "jobTitle": "Música y terapeuta holística", "name": "Flor del Valle", "url": "https://semillaia.com/flor-del-valle/", "description": "Música medicina, círculos de canto, ceremonias y la formación Método ENCANTARTE.", "image": "https://semillaia.com/flor-del-valle/img/hero.jpg", "sameAs": ["https://open.spotify.com/artist/6NTqq63tyy4MJsQYIOgpdn", "https://www.instagram.com/flordelvalleholistica", "https://www.youtube.com/@FlordelVallemusica"]}</script>
 <!-- /seo-semilla -->
 <style id="fechas-css">
 .fechas .sub{font:500 13px/1 Jost;letter-spacing:3px;text-transform:uppercase;color:var(--terra);margin:38px 0 14px}
@@ -70,9 +70,27 @@ footer{padding:26px 0;color:var(--suave);font-size:13.5px}footer .w{display:flex
 @media(min-width:860px){.fechas .pas .lista{grid-template-columns:1fr 1fr}.fechas .pas{max-height:520px}}
 @media(max-width:560px){.fechas .fe{grid-template-columns:56px minmax(0,1fr);gap:12px}.fechas .dia{width:56px;height:56px}.fechas .lnk{display:none}}
 </style>
+<style id="videos-css">
+.videos .vids{display:grid;gap:22px;margin-top:26px}
+.videos .vid{margin:0}
+.videos .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:18px;cursor:pointer;overflow:hidden;background:#000;box-shadow:0 8px 24px rgba(110,36,51,.10)}
+.videos .yt img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.videos .yt:hover img{transform:scale(1.04)}
+.videos .pl{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:grid;place-items:center;background:rgba(251,243,234,.94);color:var(--vino)}
+.videos .pl svg{width:24px;height:24px;margin-left:3px}
+.videos iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px}
+.videos figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.videos figcaption b{font:500 17px/1.3 Jost;color:var(--texto)}
+.videos figcaption span{font:500 12px/1.4 Jost;letter-spacing:2px;text-transform:uppercase;color:var(--terra)}
+.videos .vmas{margin-top:26px}
+@media(min-width:760px){.videos .vids{grid-template-columns:1fr 1fr}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.videos .yt').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.dataset.t;b.replaceWith(f);});});});
+</script>
 </head><body>
 
-<nav data-b="1"><div class="w"><div class="marca">Flor del Valle</div><div class="ln"><a href="#musica" data-e="1">Música</a><a href="#circulos" data-e="2">Círculos</a><a href="#escenarios" data-e="3">Escenarios</a><a href="#fechas">Fechas</a><a href="#contacto" data-e="4">Contacto</a></div></div></nav>
+<nav data-b="1"><div class="w"><div class="marca">Flor del Valle</div><div class="ln"><a href="#musica" data-e="1">Música</a><a href="#videos">Videos</a><a href="#circulos" data-e="2">Círculos</a><a href="#escenarios" data-e="3">Escenarios</a><a href="#fechas">Fechas</a><a href="#contacto" data-e="4">Contacto</a></div></div></nav>
 <header class="w hero" data-b="2">
   <div><div class="eye">Música medicina · Círculos de canto</div>
   <h1 data-e="5">Sonidos<i>que sanan.</i></h1>
@@ -87,6 +105,12 @@ footer{padding:26px 0;color:var(--suave);font-size:13.5px}footer .w{display:flex
   <p class="lead" data-e="12">«Vuela, hija mía, quiero que seas feliz.» Una canción que nació de un viaje profundo, entre naturaleza, belleza y asombro.</p>
   <iframe src="https://open.spotify.com/embed/artist/6NTqq63tyy4MJsQYIOgpdn?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Flor del Valle en Spotify"></iframe>
   <a class="btn lleno" href="https://open.spotify.com/artist/6NTqq63tyy4MJsQYIOgpdn" data-e="13">Seguila en Spotify <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<section id="videos" data-b="9"><div class="w videos">
+  <div class="eye2">YouTube</div><h2 class="tit">Videos</h2>
+  <div class="vids"><figure class="vid"><button class="yt" data-id="pdYEXZwNj1A" data-t="Vuela, hija mía" aria-label="Ver Vuela, hija mía"><img src="https://i.ytimg.com/vi/pdYEXZwNj1A/hqdefault.jpg" alt="Video de Flor del Valle: Vuela, hija mía" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>Vuela, hija mía</b><span>Video</span></figcaption></figure><figure class="vid"><button class="yt" data-id="iaQ_6F7lNmU" data-t="Mujer" aria-label="Ver Mujer"><img src="https://i.ytimg.com/vi/iaQ_6F7lNmU/hqdefault.jpg" alt="Video de Flor del Valle: Mujer" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button><figcaption><b>Mujer</b><span>Video oficial</span></figcaption></figure></div>
+  <p class="vmas"><a class="btn borde" href="https://www.youtube.com/@FlordelVallemusica" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>Ver su canal de YouTube</a></p>
 </div></section>
 
 <section id="circulos" data-b="4"><div class="w">
