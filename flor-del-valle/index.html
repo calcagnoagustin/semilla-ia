@@ -91,6 +91,18 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 <style id="sia-css">
 .hero>div:first-child{min-width:0}.hero h1{font-size:clamp(30px,4.4vw,56px);line-height:1.1;overflow-wrap:break-word;word-break:normal;hyphens:auto;max-width:100%}@media(max-width:700px){.hero h1{font-size:clamp(28px,8.6vw,38px)}}
 </style>
+<!-- Meta Pixel: Píxel Flor del Valle (15/12/2026) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1144690295292863');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Web Flor del Valle'});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href||'';try{
+ if(/ig\.me\/m\/|wa\.me|whatsapp/.test(h)){fbq('track','Contact',{content_name:'Mensaje'});fbq('track','Lead',{content_category:'mensaje'})}
+ else if(/spotify\.com/.test(h)){fbq('track','Lead',{content_category:'spotify'});fbq('trackCustom','Clic_Spotify')}
+ else if(/youtube\.com|youtu\.be/.test(h)){fbq('track','Lead',{content_category:'youtube'});fbq('trackCustom','Clic_YouTube')}
+ else if(/instagram\.com/.test(h)){fbq('trackCustom','Clic_Instagram')}
+ else if(/linktr\.ee/.test(h)){fbq('trackCustom','Clic_Linktree')}
+}catch(x){}},true);
+</script>
 </head><body>
 
 <nav data-b="1"><div class="w"><div class="marca">Flor del Valle</div><div class="ln"><a href="#musica" data-e="1">Música</a><a href="#videos" data-e="43">Videos</a><a href="#circulos" data-e="2">Círculos</a><a href="#escenarios" data-e="3">Escenarios</a><a href="#fechas" data-e="44">Fechas</a><a href="#contacto" data-e="4">Contacto</a></div></div></nav>
