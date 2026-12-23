@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lara Fichera · Voz y contrabajo</title>
+<meta name="description" content="Cantante, contrabajista y compositora argentina. Jazz, bolero y canciones de América, de La Plata al mundo.">
+<meta property="og:title" content="Lara Fichera · Voz y contrabajo">
+<meta property="og:description" content="Cantante, contrabajista y compositora argentina. Jazz, bolero y canciones de América.">
+<meta property="og:image" content="https://semillaia.com/lara-fichera/img/hero.jpg">
+<meta name="theme-color" content="#1E0B10">
+<link rel="icon" href="img/retrato.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--terciopelo:#1E0B10;--vino:#3E111C;--vino2:#4E1825;--hueso:#F1E6DC;--hueso2:#D9CBC0;--tungsteno:#E3A857;--rosa:#C38B83;--cuerda:rgba(241,230,220,.16);--w:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--terciopelo);color:var(--hueso);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:2px solid var(--tungsteno);outline-offset:3px;border-radius:4px}
+.w{max-width:var(--w);margin:0 auto;padding:0 22px}
+.bod{font-family:'Bodoni Moda',Didot,serif;font-optical-sizing:auto}
+h2{font-family:'Bodoni Moda',Didot,serif;font-style:italic;font-weight:500;font-size:clamp(44px,8vw,88px);line-height:.98;letter-spacing:-.015em;margin:0 0 22px}
+p{margin:0 0 1em}
+.lead{font-size:19px;line-height:1.55;max-width:34em;color:var(--hueso2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--tungsteno);color:#2A0F15;font:600 16px/1 'Hanken Grotesk',sans-serif;text-decoration:none;border:1px solid var(--tungsteno);cursor:pointer}
+.btn:hover{background:#EDB96E}
+.btn.hueco{background:transparent;color:var(--hueso);border-color:rgba(241,230,220,.45)}
+.btn.hueco:hover{border-color:var(--hueso)}
+.sub{display:inline-block;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-weight:500}
+.sub:hover{color:var(--tungsteno)}
+section{padding:96px 0}
+/* las cuatro cuerdas: G D A E */
+.cuerdas{position:absolute;top:0;bottom:0;display:flex;gap:9px;pointer-events:none}
+.cuerdas i{display:block;width:1px;height:100%;background:var(--cuerda)}
+.cuerdas i:nth-child(1){width:1px}.cuerdas i:nth-child(2){width:1.3px}.cuerdas i:nth-child(3){width:1.7px}.cuerdas i:nth-child(4){width:2.1px}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .25s}
+nav.solido{background:rgba(30,11,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--cuerda)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav .marca{font-family:'Bodoni Moda',serif;font-style:italic;font-size:23px;text-decoration:none}
+nav ul{display:none;list-style:none;margin:0;padding:0;gap:26px}
+nav ul a{text-decoration:none;font-size:15px;color:var(--hueso2)}nav ul a:hover{color:var(--hueso)}
+nav .ham{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;margin-right:-10px;color:var(--hueso)}
+nav .ham span{display:block;width:24px;height:1.5px;background:currentColor;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor}
+nav.abierto{background:var(--terciopelo)}
+nav.abierto ul{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--terciopelo);padding:10px 22px 26px;gap:4px;border-bottom:1px solid var(--cuerda)}
+nav.abierto ul a{display:block;padding:12px 0;font-size:19px;color:var(--hueso)}
+@media(min-width:900px){nav ul{display:flex}nav .ham{display:none}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0;overflow:hidden;isolation:isolate}
+.hero .foto{position:absolute;inset:0;z-index:-2}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,11,16,.15) 0%,rgba(30,11,16,0) 30%,rgba(30,11,16,.55) 62%,var(--terciopelo) 100%)}
+.hero .cuerdas{right:22px}
+.hero .w{width:100%;padding-bottom:42px}
+.hero h1{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:clamp(78px,23vw,230px);line-height:.82;letter-spacing:-.035em;margin:0 0 22px}
+.hero h1 span{display:block}
+.hero h1 span+span{padding-left:.42em}
+.hero .que{font-size:19px;max-width:24em;margin:0 0 26px;color:var(--hueso)}
+.hero .acc{display:flex;flex-wrap:wrap;gap:12px}
+.prox{display:flex;align-items:flex-start;gap:14px;margin-top:30px;padding-top:18px;border-top:1px solid var(--cuerda);font-size:15px;color:var(--hueso2)}
+.prox b{color:var(--hueso);font-weight:600}
+.prox .pul{width:9px;height:9px;border-radius:50%;background:var(--tungsteno);box-shadow:0 0 0 0 rgba(227,168,87,.6);animation:pul 2.4s infinite;flex:none;margin-top:7.5px}
+@keyframes pul{70%{box-shadow:0 0 0 10px rgba(227,168,87,0)}100%{box-shadow:0 0 0 0 rgba(227,168,87,0)}}
+@media(min-width:900px){.hero{align-items:center}.hero .foto{left:38%}.hero::after{background:linear-gradient(90deg,var(--terciopelo) 34%,rgba(30,11,16,.65) 48%,rgba(30,11,16,0) 70%),linear-gradient(0deg,var(--terciopelo) 0%,rgba(30,11,16,0) 22%)}.hero .w{padding-bottom:0}.hero h1{font-size:clamp(120px,15vw,210px)}}
+/* escuchar */
+.escuchar{background:var(--terciopelo)}
+.escuchar .grid{display:grid;gap:28px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden;border-radius:6px}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.yt:hover img{opacity:1}
+.yt .play{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:var(--tungsteno);display:grid;place-items:center}
+.yt .play::after{content:"";border-left:20px solid #2A0F15;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vt{margin:12px 0 0;font-size:15px;color:var(--hueso2)}.vt b{color:var(--hueso);font-weight:600}
+.mas{display:grid;grid-template-columns:1fr;gap:18px;margin-top:30px}
+.mas .yt .play{width:52px;height:52px;margin:-26px 0 0 -26px}.mas .yt .play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
+.spot{border-radius:12px;overflow:hidden;background:var(--vino)}
+.spot iframe{display:block;width:100%;height:452px;border:0}
+@media(min-width:900px){.escuchar .grid{grid-template-columns:1.45fr 1fr;align-items:start}.mas{grid-template-columns:repeat(3,1fr)}}
+/* proyectos */
+.proyectos{background:var(--vino)}
+.pr{display:grid;gap:18px;padding:34px 0;border-top:1px solid var(--cuerda)}
+.pr:last-child{border-bottom:1px solid var(--cuerda)}
+.pr img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.pr h3{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:38px;line-height:1.02;margin:0 0 6px}
+.pr .con{font-size:15px;color:var(--rosa);margin:0 0 12px}
+.pr p{color:var(--hueso2);max-width:36em}
+@media(min-width:900px){.pr{grid-template-columns:340px 1fr;gap:44px;align-items:center}.pr h3{font-size:46px}}
+/* fechas */
+.fechas .grid{display:grid;gap:34px}
+#sr-fechas .lista{display:flex;flex-direction:column}
+#sr-fechas .fe{display:grid;grid-template-columns:74px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--cuerda);text-decoration:none}
+#sr-fechas .fe:first-child{border-top:1px solid var(--cuerda)}
+#sr-fechas .dia{display:flex;flex-direction:column;align-items:center;justify-content:center;width:74px;height:74px;border:1px solid rgba(227,168,87,.55);border-radius:50%}
+#sr-fechas .dia b{font-family:'Bodoni Moda',serif;font-size:30px;line-height:1;font-weight:500}
+#sr-fechas .dia small{font-size:12px;color:var(--tungsteno);margin-top:2px}
+#sr-fechas .tit{font-size:18px;font-weight:500;line-height:1.3}
+#sr-fechas .tit small{display:block;font-size:14px;color:var(--hueso2);font-weight:400;margin-top:3px}
+#sr-fechas .lnk{font-size:14px;color:var(--tungsteno);font-weight:600}
+#sr-fechas .nada{font-family:'Bodoni Moda',serif;font-style:italic;font-size:26px;color:var(--hueso2)}
+.aviso{background:var(--vino);border-radius:14px;padding:24px}
+.aviso p.t{font-family:'Bodoni Moda',serif;font-style:italic;font-size:26px;line-height:1.15;margin:0 0 8px}
+.aviso p.s{font-size:15px;color:var(--hueso2);margin:0 0 16px}
+.aviso .fila{display:flex;flex-direction:column;gap:10px}
+.aviso input{height:52px;border-radius:999px;border:1px solid rgba(241,230,220,.3);background:rgba(0,0,0,.25);color:var(--hueso);padding:0 20px;font:16px 'Hanken Grotesk',sans-serif}
+.aviso input::placeholder{color:rgba(241,230,220,.55)}
+.aviso .m{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--tungsteno)}
+@media(min-width:900px){.fechas .grid{grid-template-columns:1.3fr 1fr;align-items:start}.aviso .fila{flex-direction:row}.aviso input{flex:1}}
+/* recorrido */
+.recorrido{background:var(--terciopelo);padding-bottom:70px}
+.cifras{font-family:'Bodoni Moda',serif;font-size:clamp(26px,4.2vw,40px);line-height:1.2;margin:0 0 26px;max-width:22em}
+.cifras b{font-weight:600;color:var(--tungsteno);font-style:normal}
+.anios{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.anios::-webkit-scrollbar{display:none}
+.anios button{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(241,230,220,.3);background:transparent;color:var(--hueso2);font:500 15px 'Hanken Grotesk',sans-serif;cursor:pointer}
+.anios button[aria-pressed="true"]{background:var(--hueso);color:var(--terciopelo);border-color:var(--hueso)}
+#mapa{height:440px;border-radius:12px;background:#1a0a0e;z-index:1}
+.leaflet-container{font-family:'Hanken Grotesk',sans-serif}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--hueso);color:var(--terciopelo)}
+.leaflet-popup-content{margin:12px 14px;font-size:14px;line-height:1.45}
+.mk{width:12px;height:12px;border-radius:50%;background:var(--tungsteno);border:2px solid var(--terciopelo);box-shadow:0 0 0 1px var(--tungsteno)}
+.mk.n2{width:16px;height:16px}.mk.n3{width:22px;height:22px}
+.lista-r{margin-top:24px}
+.lista-r summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;align-items:center;gap:10px}
+.lista-r summary::-webkit-details-marker{display:none}
+.lista-r summary::before{content:"+";display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid rgba(241,230,220,.35);font-weight:400}
+.lista-r[open] summary::before{content:"−"}
+.lista-r ol{list-style:none;margin:6px 0 0;padding:0;columns:1}
+.lista-r li{break-inside:avoid;display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--cuerda);font-size:15px}
+.lista-r li span{color:var(--hueso2)}.lista-r li small{display:block;color:var(--rosa);font-size:13px}
+.lista-r h4{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:30px;margin:22px 0 4px}
+@media(min-width:900px){.lista-r ol{columns:2;column-gap:40px}}
+/* sobre */
+.sobre{background:var(--hueso);color:#2A1016}
+.sobre h2{color:var(--vino)}
+.sobre .grid{display:grid;gap:34px}
+.sobre img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05);border-radius:4px}
+.sobre p{max-width:36em;font-size:18px;line-height:1.65}
+.sobre .cita{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(28px,4.4vw,40px);line-height:1.15;color:var(--vino);margin:10px 0 24px;max-width:18em}
+@media(min-width:900px){.sobre .grid{grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}}
+/* galeria */
+.galeria{padding:0;background:var(--terciopelo)}
+.tira{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira img{flex:none;height:min(62vh,520px);width:auto;scroll-snap-align:center;border-radius:4px}
+.tira-pie{max-width:var(--w);margin:14px auto 0;padding:0 22px;font-size:14px;color:var(--hueso2)}
+/* contacto */
+.contacto{text-align:left}
+.mail{display:inline-block;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(21px,5.5vw,58px);line-height:1.15;text-decoration:none;border-bottom:1px solid rgba(227,168,87,.6);overflow-wrap:anywhere;margin:8px 0 34px}
+.mail:hover{color:var(--tungsteno)}
+.redes{display:flex;flex-wrap:wrap;gap:10px}
+.redes a{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(241,230,220,.32);text-decoration:none;font-weight:500}
+.redes a:hover{border-color:var(--tungsteno);color:var(--tungsteno)}
+footer{padding:34px 0 40px;border-top:1px solid var(--cuerda);font-size:14px;color:var(--hueso2)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--hueso)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Lara Fichera","url":"https://semillaia.com/lara-fichera/","description":"Cantante, contrabajista y compositora argentina.","image":"https://semillaia.com/lara-fichera/img/hero.jpg","genre":["Jazz","Bolero","Música latinoamericana"],"sameAs":["https://open.spotify.com/artist/1dIIkUPdsBOQjjY7lww5HD","https://www.youtube.com/@LaraFichera","https://instagram.com/larafichera","https://tiktok.com/@lara.fichera","https://www.facebook.com/Laraficheraoficial"]}</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','993238794686037');fbq('track','PageView');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,p=/spotify\.com/.test(h)?'Spotify':/youtu/.test(h)?'YouTube':/instagram\.com/.test(h)?'Instagram':/tiktok/.test(h)?'TikTok':/facebook\.com/.test(h)?'Facebook':/mailto:/.test(h)?'Mail':/drive\.google/.test(h)?'Dossier':null;if(p)fbq('trackCustom','ClicPlataforma',{plataforma:p});},true);</script>
+</head>
+<body>
+<nav>
+  <div class="w">
+    <a class="marca" href="#inicio">Lara Fichera</a>
+    <ul>
+      <li><a href="#escuchar">Escuchar</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#fechas">Fechas</a></li>
+      <li><a href="#recorrido">Recorrido</a></li>
+      <li><a href="#sobre">Sobre Lara</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="ham" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="foto"><img src="img/hero.jpg" alt="Lara Fichera cantando con su contrabajo, bajo una luz roja" fetchpriority="high"></div>
+  <div class="cuerdas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="w">
+    <h1><span>Lara</span><span>Fichera</span></h1>
+    <p class="que">Voz y contrabajo. Jazz, bolero y canciones de América, de La Plata al mundo.</p>
+    <div class="acc"><a class="btn" href="#escuchar">Escuchar</a><a class="btn hueco" href="#fechas">Ver fechas</a></div>
+    <div class="prox" id="prox" hidden><span class="pul" aria-hidden="true"></span><span id="prox-t"></span></div>
+  </div>
+</header>
+
+<section class="escuchar" id="escuchar">
+  <div class="w">
+    <h2>Escuchar</h2>
+    <p class="lead">«Ese Momento» es su proyecto a voz y contrabajo: boleros, jazz y canciones que la llevaron a recorrer Europa en 2025.</p>
+    <div class="grid" style="margin-top:34px">
+      <div>
+        <button class="yt" type="button" data-v="nsefMgxiSZY" aria-label="Ver el video de Ese Momento"><img src="https://i.ytimg.com/vi/nsefMgxiSZY/maxresdefault.jpg" alt="" loading="lazy"><span class="play"></span></button>
+        <p class="vt"><b>Ese Momento</b>, de Armando Manzanero. Voz y contrabajo.</p>
+        <div class="mas">
+          <div><button class="yt" type="button" data-v="gE86FUqr4SM" aria-label="Ver Inútil Paisaje"><img src="https://i.ytimg.com/vi/gE86FUqr4SM/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><p class="vt"><b>Inútil Paisaje</b></p></div>
+          <div><button class="yt" type="button" data-v="hbtVa-ug8Sg" aria-label="Ver The Peacocks"><img src="https://i.ytimg.com/vi/hbtVa-ug8Sg/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><p class="vt"><b>The Peacocks</b></p></div>
+          <div><button class="yt" type="button" data-v="2S_7bnHSArQ" aria-label="Ver Round Midnight"><img src="https://i.ytimg.com/vi/2S_7bnHSArQ/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><p class="vt"><b>Round Midnight</b>, con Andrés Martínez</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="spot"><iframe src="https://open.spotify.com/embed/artist/1dIIkUPdsBOQjjY7lww5HD?utm_source=generator&theme=0" title="Lara Fichera en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <p style="margin-top:18px;display:flex;gap:22px;flex-wrap:wrap"><a class="sub" href="https://open.spotify.com/artist/1dIIkUPdsBOQjjY7lww5HD" target="_blank" rel="noopener">Seguir en Spotify ↗</a><a class="sub" href="https://www.youtube.com/@LaraFichera" target="_blank" rel="noopener">Más en YouTube ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proyectos" id="proyectos">
+  <div class="w">
+    <h2>Proyectos</h2>
+    <div style="margin-top:30px">
+      <article class="pr">
+        <img src="img/g7.jpg" alt="Lara Fichera con su contrabajo en Ese Momento" loading="lazy">
+        <div><h3>Ese Momento</h3><p class="con">Voz y contrabajo</p>
+          <p>Boleros, jazz y canciones de toda América, solo con su voz y el contrabajo. Con este proyecto hizo su primera gira por Europa en 2025: 22 conciertos en España, Suiza, Alemania, Francia e Italia.</p>
+          <a class="sub" href="https://drive.google.com/drive/folders/1Vpmcy8gswVHP5wvff2yDPF0fedzc0SUm?usp=drive_link" target="_blank" rel="noopener">Ver el dossier ↗</a></div>
+      </article>
+      <article class="pr">
+        <img src="img/g10.jpg" alt="Lara Fichera Trío en vivo" loading="lazy">
+        <div><h3>Lara Fichera Trío</h3><p class="con">Con Andrés Martínez en piano y Pablo Bianchetto en batería</p>
+          <p>El trío con el que grabó «En el filo» (2022), su primer disco. Standards de jazz y bossa como «The Peacocks», «Round Midnight» o «Inútil paisaje», con el swing de los clubes de La Plata y Buenos Aires.</p>
+          <a class="sub" href="https://open.spotify.com/album/4ZqKsZvwSgW4kaXSfBt5JI" target="_blank" rel="noopener">Escuchar «En el filo» ↗</a></div>
+      </article>
+      <article class="pr">
+        <img src="img/g2.jpg" alt="Lara Fichera y Andrés Beeuwsaert en concierto" loading="lazy">
+        <div><h3>Con Andrés Beeuwsaert</h3><p class="con">Músicas del mundo y jazz</p>
+          <p>Un dúo con el pianista Andrés Beeuwsaert que cerró el Festival de Jazz de Cariló 2025, pasó por Barcelona y recorrió Chubut en la Gira Patagónica 2026.</p></div>
+      </article>
+      <article class="pr">
+        <img src="img/g13.jpg" alt="Argentas Jazz Trío en vivo" loading="lazy">
+        <div><h3>Argentas Jazz Trío</h3><p class="con">Con Yamile Burich en saxos y Ornella Contreras en piano</p>
+          <p>Jazz argentino entre amigas, nacido en 2024, con presentaciones en el Centro Cultural Recoleta y en el ciclo EJazz de El Sótano.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="fechas" id="fechas">
+  <div class="w">
+    <h2>Próximas fechas</h2>
+    <div class="grid" style="margin-top:30px">
+      <div id="sr-fechas"><!-- sr-fechas -->
+<div class="lista">
+<div class="fe"><span class="dia"><b>7</b><small>ENE</small></span><span class="tit">Templeton Music Barok · Cariló<small>jueves 7 de ene 2027</small></span></div>
+</div>
+<!-- /sr-fechas --></div>
+      <form class="aviso" id="aviso" novalidate>
+        <p class="t">¿Te avisamos cuando toque cerca tuyo?</p>
+        <p class="s">Dejá tu mail o tu WhatsApp. Solo te escribimos cuando haya fecha en tu ciudad.</p>
+        <div class="fila"><input type="text" name="dato" placeholder="Tu mail o WhatsApp" autocomplete="email" aria-label="Tu mail o WhatsApp"><button class="btn" type="submit">Avisame</button></div>
+        <p class="m" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="recorrido" id="recorrido">
+  <div class="w">
+    <h2>El recorrido</h2>
+    <p class="cifras" id="cifras"></p>
+    <div class="anios" id="anios" role="group" aria-label="Filtrar por año"></div>
+    <div id="mapa" aria-label="Mapa de los conciertos de Lara Fichera"></div>
+    <details class="lista-r" id="lista-r"><summary>Ver todas las fechas</summary><div id="lista-r-in"></div></details>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="w grid">
+    <img src="img/retrato.jpg" alt="Retrato de Lara Fichera sentada junto a su contrabajo" loading="lazy">
+    <div>
+      <h2>Sobre Lara</h2>
+      <p class="cita">Creció cantando en el pub de su familia, en La Plata.</p>
+      <p>Lara Fichera es cantante, contrabajista y compositora. Empezó con la guitarra a los 4 años en el Conservatorio Gilardo Gilardi y descubrió el contrabajo en el Bachillerato de Bellas Artes de la UNLP.</p>
+      <p>Tocó en distintas agrupaciones de jazz de La Plata hasta grabar «En el filo» con su trío. Después llegaron Argentas Jazz Trío, el dúo con Andrés Beeuwsaert y «Ese Momento», que la llevó por Europa y por el Festival Django de Chile. Cantó como invitada de Louta en el Teatro Vorterix, grabó voces con Lito Vitale y homenajeó a Spinetta junto al ensamble de cuerdas X Strings.</p>
+      <p>Su música va del bolero al jazz y a las canciones de América, siempre con el contrabajo como compañero.</p>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" aria-label="Fotos">
+  <div class="tira">
+    <img src="img/g1.jpg" alt="Lara con el contrabajo bajo luces violetas" loading="lazy">
+    <img src="img/g3.jpg" alt="Lara abrazada a su contrabajo" loading="lazy">
+    <img src="img/g11.jpg" alt="Lara cantando con orquesta de tango" loading="lazy">
+    <img src="img/g4.jpg" alt="Lara tocando en blanco y negro" loading="lazy">
+    <img src="img/g6.jpg" alt="Lara en concierto en Chile" loading="lazy">
+    <img src="img/g9.jpg" alt="Lara con su contrabajo, Día Internacional del Jazz" loading="lazy">
+    <img src="img/g12.jpg" alt="Lara cantando" loading="lazy">
+    <img src="img/g8.jpg" alt="Lara Fichera en vivo" loading="lazy">
+    <img src="img/g15.jpg" alt="Retrato en blanco y negro con el contrabajo" loading="lazy">
+  </div>
+  <p class="tira-pie">Deslizá para ver más fotos.</p>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="w">
+    <h2>Contacto</h2>
+    <p class="lead">Para contrataciones, festivales y prensa.</p>
+    <a class="mail" href="mailto:laraficheramanagement@gmail.com">laraficheramanagement@gmail.com</a>
+    <div class="redes">
+      <a href="https://instagram.com/larafichera" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://open.spotify.com/artist/1dIIkUPdsBOQjjY7lww5HD" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://www.youtube.com/@LaraFichera" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://tiktok.com/@lara.fichera" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/Laraficheraoficial" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="w"><span>© 2026 Lara Fichera</span><span>Hecha con <a href="https://semillaredes.com/" target="_blank" rel="noopener">SemillaIA</a></span></div></footer>
+
+<script>window.LF_R=[{"f":"2019-01-01","ap":true,"lugar":"Thelonious Jazz Club (Festival Django Reinhardt Argentina)","ciudad":"Buenos Aires","pais":"Argentina","proy":"con Félix Candelo Cuarteto","ll":[-34.6,-58.38]},{"f":"2019-01-19","ap":false,"lugar":"Cabo Polonio","ciudad":"Cabo Polonio","pais":"Uruguay","proy":"con Francisco Seglie · voz y guitarra","ll":[-34.4,-53.78]},{"f":"2019-02-27","ap":true,"lugar":"Hostel Albatros","ciudad":"Cabo Polonio","pais":"Uruguay","proy":"con Francisco Seglie","ll":[-34.4,-53.78]},{"f":"2019-05-07","ap":false,"lugar":"Sala Jazzología, Teatro San Martín (XVII Festival Internacional de Jazz Django)","ciudad":"Buenos Aires","pais":"Argentina","proy":"con Francisco Seglie Cuarteto","ll":[-34.6,-58.38]},{"f":"2019-07-10","ap":false,"lugar":"Brow Bar (Ciclo Bepop)","ciudad":"La Plata","pais":"Argentina","proy":"Trío con Andrés Martínez y Pablo Bianchetto (Quirón)","ll":[-34.92,-57.95]},{"f":"2019-08-01","ap":true,"lugar":"Dublín Pub","ciudad":"San Martín de los Andes","pais":"Argentina","proy":"Trío con Nico Vidal y Alejandro Cachú","ll":[-40.16,-71.35]},{"f":"2019-09-01","ap":true,"lugar":"Dublín Pub","ciudad":"San Martín de los Andes","pais":"Argentina","proy":"Jam (Well you needn't)","ll":[-40.16,-71.35]},{"f":"2021-03-09","ap":true,"lugar":"La Vereda","ciudad":"La Plata","pais":"Argentina","proy":"Obra «1 MINUTO» (estreno, 8M)","ll":[-34.92,-57.95]},{"f":"2021-06-01","ap":true,"lugar":"Jazz Café Bar","ciudad":"La Plata","pais":"Argentina","proy":"con Andrés Martínez · voz, contrabajo y piano","ll":[-34.92,-57.95]},{"f":"2021-09-19","ap":false,"lugar":"Estación Provincial","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2021-10-21","ap":false,"lugar":"La Bicicletería Cultural","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2021-11-25","ap":false,"lugar":"","ciudad":"Berisso","pais":"Argentina","proy":"1 Minuto · Frontón Ensamble","ll":[-34.87,-57.88]},{"f":"2021-11-26","ap":false,"lugar":"Teatro UNLP","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2021-12-01","ap":true,"lugar":"Depuramadre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro · con Ibarlin (estreno)","ll":[-34.92,-57.95]},{"f":"2021-12-18","ap":false,"lugar":"Depuramadre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro · con Ibarlin","ll":[-34.92,-57.95]},{"f":"2022-02-19","ap":false,"lugar":"De Pura Madre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2022-02-20","ap":false,"lugar":"","ciudad":"General Madariaga","pais":"Argentina","proy":"1 Minuto (obra teatral-musical)","ll":[-37.0,-57.14]},{"f":"2022-03-01","ap":true,"lugar":"Depuramadre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2022-03-17","ap":false,"lugar":"","ciudad":"Pila","pais":"Argentina","proy":"1 Minuto (obra teatral-musical)","ll":[-36.0,-58.14]},{"f":"2022-03-27","ap":false,"lugar":"Teatro Municipal de Ensenada (Fiesta Regional del Teatro Independiente)","ciudad":"Ensenada","pais":"Argentina","proy":"1 Minuto (obra teatral-musical)","ll":[-34.86,-57.91]},{"f":"2022-04-02","ap":false,"lugar":"Compas","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro","ll":[-34.92,-57.95]},{"f":"2022-04-23","ap":false,"lugar":"De Pura Madre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"1 Minuto (obra teatral-musical, junto a la muestra MUSEUM)","ll":[-34.92,-57.95]},{"f":"2022-04-24","ap":false,"lugar":"La Caipo","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro","ll":[-34.92,-57.95]},{"f":"2022-05-20","ap":false,"lugar":"Teatro de la UNLP","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío · invitados Juan Aguilar, Mariano Meneghini y Marcos Alejo Edward","ll":[-34.92,-57.95]},{"f":"2022-06-10","ap":false,"lugar":"Colegio de Escribanos de La Plata","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2022-07-16","ap":false,"lugar":"Teatro de Cámara de City Bell","ciudad":"City Bell","pais":"Argentina","proy":"Experiencia Inútil Paisaje · Lara Fichera Trío + Dani Zapata","ll":[-34.87,-58.05]},{"f":"2022-08-12","ap":false,"lugar":"Sala del Colegio de Abogados de La Plata","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío · Jazz y más (invitado Néstor Gómez)","ll":[-34.92,-57.95]},{"f":"2022-08-13","ap":false,"lugar":"Depuramadre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"Dúo con Néstor Gómez · invitada María Mollón","ll":[-34.92,-57.95]},{"f":"2022-09-16","ap":false,"lugar":"Hasta Trilce","ciudad":"Buenos Aires","pais":"Argentina","proy":"Sonoro · con Ibarlin","ll":[-34.6,-58.38]},{"f":"2022-11-01","ap":true,"lugar":"Paseo La Plaza – Sala Casals","ciudad":"Buenos Aires","pais":"Argentina","proy":"En el Filo · Lara Fichera Trío","ll":[-34.6,-58.38]},{"f":"2022-11-26","ap":false,"lugar":"Paseo La Plaza (Sala Casals)","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío · presentación de EN EL FILO","ll":[-34.6,-58.38]},{"f":"2022-12-03","ap":false,"lugar":"Sala 420","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío · presentación de EN EL FILO","ll":[-34.92,-57.95]},{"f":"2023-01-29","ap":false,"lugar":"Bebop Club","ciudad":"Buenos Aires","pais":"Argentina","proy":"invitada de Daniel Chappet · Querido Toots","ll":[-34.6,-58.38]},{"f":"2023-02-19","ap":false,"lugar":"Thelonious","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.6,-58.38]},{"f":"2023-03-17","ap":false,"lugar":"Metro Teatro","ciudad":"La Plata","pais":"Argentina","proy":"Juan Falú + Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2023-06-09","ap":false,"lugar":"Virasoro Bar","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.6,-58.38]},{"f":"2023-06-17","ap":false,"lugar":"De Pura Madre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"con Manuel Rubin Color y Andrés Martínez · jazz y dibujo","ll":[-34.92,-57.95]},{"f":"2023-08-25","ap":false,"lugar":"Teatro UNLP","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro","ll":[-34.92,-57.95]},{"f":"2023-09-06","ap":false,"lugar":"Los Discos Parrilla","ciudad":"La Plata","pais":"Argentina","proy":"con Néstor Gómez (ciclo de miércoles)","ll":[-34.92,-57.95]},{"f":"2023-09-15","ap":false,"lugar":"PH Factor","ciudad":"La Plata","pais":"Argentina","proy":"Dúo con Andrés Martinez · voz y contrabajo","ll":[-34.92,-57.95]},{"f":"2023-09-21","ap":false,"lugar":"Astor Birra","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2023-10-07","ap":false,"lugar":"La Mercería Teatro","ciudad":"La Plata","pais":"Argentina","proy":"SONORO · con Ibar Lin","ll":[-34.92,-57.95]},{"f":"2023-10-28","ap":false,"lugar":"","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2023-11-10","ap":false,"lugar":"Teatro UNLP","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío · La era del swing","ll":[-34.92,-57.95]},{"f":"2024-03-01","ap":true,"lugar":"Templeton Music Barok","ciudad":"La Plata","pais":"Argentina","proy":"Voz y contrabajo · previo al concierto de Jim Campilongo","ll":[-34.92,-57.95]},{"f":"2024-05-26","ap":false,"lugar":"Festival Internacional de Jazz Django Argentina","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío · invitados Ricardo Pellican y Daniel Chappet","ll":[-34.6,-58.38]},{"f":"2024-06-01","ap":true,"lugar":"Café Vinilo","ciudad":"Buenos Aires","pais":"Argentina","proy":"con Andrés Beeuwsaert","ll":[-34.6,-58.38]},{"f":"2024-06-30","ap":true,"lugar":"Templeton Music Barok","ciudad":"Cariló","pais":"Argentina","proy":"Habitat de Mo por Mo (música electroacústica para desfile) y show con Andrés Martinez y Fma Drum","ll":[-37.16,-56.9]},{"f":"2024-08-10","ap":false,"lugar":"Centro Cultural Pasaje Dardo Rocha · Sala Polivalente (ciclo La Plata es Música, «De Rotas Cadenas»)","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera · ciclo La Plata es Música","ll":[-34.92,-57.95]},{"f":"2024-09-11","ap":false,"lugar":"Amor de Miércoles","ciudad":"Buenos Aires","pais":"Argentina","proy":"Sindicato Argentino de Boleros","ll":[-34.6,-58.38]},{"f":"2024-09-14","ap":false,"lugar":"La Paila Asociación","ciudad":"Buenos Aires","pais":"Argentina","proy":"La ruta del charango · con Juan Cruz Donati y Carlos Zurdo Álvarez","ll":[-34.6,-58.38]},{"f":"2024-09-18","ap":false,"lugar":"Amor de Miércoles","ciudad":"Buenos Aires","pais":"Argentina","proy":"Sindicato Argentino de Boleros","ll":[-34.6,-58.38]},{"f":"2024-10-01","ap":false,"lugar":"Teatro Argentino de La Plata · Sala Piazzolla","ciudad":"La Plata","pais":"Argentina","proy":"Cuatro contrabajos · invitada de Matías Oliver y BBA UNLP, con Clara Schiavoni y Jeremías Prokopchuk","ll":[-34.92,-57.95]},{"f":"2024-10-01","ap":true,"lugar":"Sala Zitarrosa","ciudad":"Montevideo","pais":"Uruguay","proy":"Orquesta Vanguardia Ikeda","ll":[-34.9,-56.19]},{"f":"2024-11-03","ap":false,"lugar":"Centro Cultural Recoleta (Capilla)","ciudad":"Buenos Aires","pais":"Argentina","proy":"Canciones del mundo y Jazz","ll":[-34.6,-58.38]},{"f":"2024-11-08","ap":false,"lugar":"Teatro de Cámara de City Bell","ciudad":"City Bell","pais":"Argentina","proy":"Canciones del mundo y Jazz · con Andrés Beeuwsaert","ll":[-34.87,-58.05]},{"f":"2024-11-15","ap":false,"lugar":"Nempla","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.6,-58.38]},{"f":"2025-01-04","ap":false,"lugar":"Templeton Music Barok","ciudad":"Cariló","pais":"Argentina","proy":"Lara Fichera","ll":[-37.16,-56.9]},{"f":"2025-02-13","ap":false,"lugar":"Teatro Argentino de La Plata (Terrazas de Verano 2025)","ciudad":"La Plata","pais":"Argentina","proy":"con Andrés Beeuwsaert y Néstor Gómez","ll":[-34.92,-57.95]},{"f":"2025-03-14","ap":false,"lugar":"Centro Cultural Recoleta","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz Trío","ll":[-34.6,-58.38]},{"f":"2025-04-04","ap":false,"lugar":"El Sótano (ciclo EJazz)","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz","ll":[-34.6,-58.38]},{"f":"2025-04-05","ap":false,"lugar":"Alma Club Jazz","ciudad":"San Isidro","pais":"Argentina","proy":"dúo con Pianorne","ll":[-34.47,-58.53]},{"f":"2025-04-21","ap":false,"lugar":"Jazzazza Jazz Club","ciudad":"Murcia","pais":"España","proy":"Ese Momento · gira europea","ll":[37.99,-1.13]},{"f":"2025-04-23","ap":false,"lugar":"Astor","ciudad":"Barcelona","pais":"España","proy":"Ese Momento · gira europea","ll":[41.39,2.17]},{"f":"2025-04-29","ap":false,"lugar":"Open Folk Madrid","ciudad":"Madrid","pais":"España","proy":"Ese Momento · gira europea","ll":[40.42,-3.7]},{"f":"2025-05-01","ap":false,"lugar":"Café El Despertar","ciudad":"Madrid","pais":"España","proy":"Ese Momento · gira europea","ll":[40.42,-3.7]},{"f":"2025-05-04","ap":false,"lugar":"Offene Bühne Basel","ciudad":"Basilea","pais":"Suiza","proy":"Ese Momento · gira europea","ll":[47.56,7.59]},{"f":"2025-05-09","ap":false,"lugar":"Albatros Librería","ciudad":"Ginebra","pais":"Suiza","proy":"Ese Momento · gira europea","ll":[46.2,6.14]},{"f":"2025-05-21","ap":false,"lugar":"","ciudad":"Tenerife","pais":"España","proy":"Ese Momento · gira europea","ll":[28.47,-16.25]},{"f":"2025-05-22","ap":false,"lugar":"","ciudad":"Gran Canaria","pais":"España","proy":"Ese Momento · gira europea","ll":[28.12,-15.43]},{"f":"2025-05-25","ap":false,"lugar":"","ciudad":"Valencia","pais":"España","proy":"Ese Momento · gira europea","ll":[39.47,-0.38]},{"f":"2025-05-31","ap":false,"lugar":"","ciudad":"Berlín","pais":"Alemania","proy":"Ese Momento · gira europea","ll":[52.52,13.4]},{"f":"2025-06-05","ap":false,"lugar":"","ciudad":"Berlín","pais":"Alemania","proy":"Ese Momento · gira europea","ll":[52.52,13.4]},{"f":"2025-06-06","ap":false,"lugar":"","ciudad":"Berlín","pais":"Alemania","proy":"Ese Momento · gira europea","ll":[52.52,13.4]},{"f":"2025-06-07","ap":false,"lugar":"","ciudad":"Berlín","pais":"Alemania","proy":"Ese Momento · gira europea","ll":[52.52,13.4]},{"f":"2025-06-12","ap":false,"lugar":"Sofar Paris","ciudad":"París","pais":"Francia","proy":"Ese Momento · gira europea","ll":[48.86,2.35]},{"f":"2025-06-14","ap":false,"lugar":"","ciudad":"Perpignan","pais":"Francia","proy":"Ese Momento · gira europea","ll":[42.7,2.9]},{"f":"2025-06-15","ap":false,"lugar":"","ciudad":"Perpignan","pais":"Francia","proy":"Ese Momento · gira europea","ll":[42.7,2.9]},{"f":"2025-06-20","ap":false,"lugar":"","ciudad":"Perpignan","pais":"Francia","proy":"Ese Momento · gira europea","ll":[42.7,2.9]},{"f":"2025-06-21","ap":false,"lugar":"","ciudad":"Perpignan","pais":"Francia","proy":"Ese Momento · gira europea","ll":[42.7,2.9]},{"f":"2025-06-22","ap":false,"lugar":"","ciudad":"Lyon","pais":"Francia","proy":"Ese Momento · gira europea","ll":[45.76,4.84]},{"f":"2025-06-26","ap":false,"lugar":"","ciudad":"Barcelona","pais":"España","proy":"con Andrés Beeuwsaert","ll":[41.39,2.17]},{"f":"2025-06-28","ap":false,"lugar":"","ciudad":"Sevilla","pais":"España","proy":"Ese Momento · gira europea","ll":[37.39,-5.98]},{"f":"2025-06-30","ap":false,"lugar":"","ciudad":"Sanlúcar de Barrameda","pais":"España","proy":"Ese Momento · gira europea (último concierto)","ll":[36.78,-6.35]},{"f":"2025-07-31","ap":false,"lugar":"Virasoro Bar","ciudad":"Buenos Aires","pais":"Argentina","proy":"Ese Momento · voz y contrabajo","ll":[-34.6,-58.38]},{"f":"2025-08-02","ap":false,"lugar":"Teatro Vorterix","ciudad":"Buenos Aires","pais":"Argentina","proy":"invitada de Louta","ll":[-34.6,-58.38]},{"f":"2025-08-03","ap":false,"lugar":"Teatro Vorterix","ciudad":"Buenos Aires","pais":"Argentina","proy":"invitada de Louta","ll":[-34.6,-58.38]},{"f":"2025-09-26","ap":false,"lugar":"El Choque Urbano","ciudad":"Buenos Aires","pais":"Argentina","proy":"invitada de El Choque Urbano","ll":[-34.6,-58.38]},{"f":"2025-10-01","ap":true,"lugar":"Club de Jazz Santiago","ciudad":"Santiago","pais":"Chile","proy":"Festival Django Chile · con Néstor Gómez y Ricardo Pellican","ll":[-33.45,-70.67]},{"f":"2025-10-01","ap":true,"lugar":"Teatro Municipal de Valparaíso","ciudad":"Valparaíso","pais":"Chile","proy":"Festival Django Chile · con Néstor Gómez y Ricardo Pellican","ll":[-33.05,-71.62]},{"f":"2025-10-01","ap":true,"lugar":"Festival Django Chile","ciudad":"Rancagua","pais":"Chile","proy":"Festival Django Chile · con Néstor Gómez y Ricardo Pellican","ll":[-34.17,-70.74]},{"f":"2025-12-18","ap":false,"lugar":"Conventillo Cultural Abasto","ciudad":"Buenos Aires","pais":"Argentina","proy":"Ese Momento · dúo con Daniela Zapata (proyecciones analógicas)","ll":[-34.6,-58.38]},{"f":"2026-05-01","ap":false,"lugar":"Thelonious","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío con Ricardo Pellican invitado (24° Festival Internacional de Jazz Django Argentina)","ll":[-34.6,-58.38]},{"f":"2026-05-03","ap":false,"lugar":"Centro Cultural Recoleta","ciudad":"Buenos Aires","pais":"Argentina","proy":"Ese Momento · voz y contrabajo","ll":[-34.6,-58.38]},{"f":"2026-05-29","ap":false,"lugar":"La Casa del Piano Esquel","ciudad":"Esquel","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-42.91,-71.32]},{"f":"2026-05-30","ap":false,"lugar":"Arcos al Sur","ciudad":"Trevelin","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-43.09,-71.46]},{"f":"2026-05-31","ap":false,"lugar":"Lote 1 Fábrica de Arte / Groove Fela","ciudad":"Puerto Madryn","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-42.77,-65.04]},{"f":"2026-06-02","ap":false,"lugar":"Fidel Café Concert","ciudad":"Trelew","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-43.25,-65.31]},{"f":"2026-06-04","ap":false,"lugar":"Centro Cultural Provincial","ciudad":"Rawson","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-43.3,-65.1]},{"f":"2026-06-06","ap":false,"lugar":"Centro Cultural Rada Tilly","ciudad":"Rada Tilly","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-45.93,-67.55]},{"f":"2026-06-07","ap":false,"lugar":"Collage Cultural","ciudad":"Comodoro Rivadavia","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-45.86,-67.48]},{"f":"2026-07-26","ap":false,"lugar":"Desafinado Club","ciudad":"City Bell","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.87,-58.05]},{"f":"2026-08-09","ap":false,"lugar":"Thelonious","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío con Andrés Martínez, Carto Brandán y Marcos Alejo Edward","ll":[-34.6,-58.38]},{"f":"2026-08-30","ap":false,"lugar":"Desafinado Club","ciudad":"City Bell","pais":"Argentina","proy":"Lara Fichera Trío con invitado Marcos Alejo Edward","ll":[-34.87,-58.05]},{"f":"2026-10-03","ap":false,"lugar":"Casa de la Cultura","ciudad":"Buenos Aires","pais":"Argentina","proy":"Kamikaze · homenaje a Spinetta con X Strings (ciclo Íconos del Rock Nacional)","ll":[-34.6,-58.38]},{"f":"2026-10-17","ap":false,"lugar":"Desafinado Club","ciudad":"City Bell","pais":"Argentina","proy":"Lara Fichera Trío (con Carto Brandán y Andrés Martínez)","ll":[-34.87,-58.05]},{"f":"2026-10-23","ap":false,"lugar":"Casa de la Cultura","ciudad":"Buenos Aires","pais":"Argentina","proy":"Federico Pereiro Quinteto · Historias de Tango","ll":[-34.6,-58.38]},{"f":"2026-10-30","ap":false,"lugar":"Centro Cultural Borges","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.6,-58.38]},{"f":"2026-12-06","ap":false,"lugar":"","ciudad":"Mar del Plata","pais":"Argentina","proy":"Ese Momento · voz y contrabajo","ll":[-38.0,-57.56]}];</script>
+<script>
+(function(){
+ var n=document.querySelector('nav'),b=n.querySelector('.ham');
+ b.addEventListener('click',function(){var a=n.classList.toggle('abierto');b.setAttribute('aria-expanded',a)});
+ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('abierto');b.setAttribute('aria-expanded',false)})});
+ var s=function(){n.classList.toggle('solido',scrollY>40)};addEventListener('scroll',s,{passive:true});s();
+ document.querySelectorAll('.yt').forEach(function(y){y.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y.dataset.v+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=y.getAttribute('aria-label');y.innerHTML='';y.appendChild(f);if(window.fbq)fbq('trackCustom','ClicPlataforma',{plataforma:'YouTube'})},{once:true})});
+ // próxima fecha en el hero (sale del bloque de fechas)
+ var fe=document.querySelector('#sr-fechas .fe');if(fe){var t=fe.querySelector('.tit'),d=fe.querySelector('.dia');var sm=t&&t.querySelector('small');document.getElementById('prox-t').innerHTML='Próxima fecha: <b>'+(sm?sm.textContent.replace(/ \d{4}$/,'').replace(/ de (\w+)$/,function(a,m){var M={ene:'enero',feb:'febrero',mar:'marzo',abr:'abril',may:'mayo',jun:'junio',jul:'julio',ago:'agosto',sep:'septiembre',oct:'octubre',nov:'noviembre',dic:'diciembre'};return ' de '+(M[m]||m)}):'')+'</b>, '+(t?t.childNodes[0].textContent:'');document.getElementById('prox').hidden=false}
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){var R=window.LF_R||[],MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+ var hoy=new Date().toISOString().slice(0,10);R=R.filter(function(x){return x.f<hoy});
+ var ciu={},pai={};R.forEach(function(x){ciu[x.ciudad]=1;pai[x.pais]=1});
+ var y0=R.length?R[0].f.slice(0,4):'';
+ document.getElementById('cifras').innerHTML='<b>'+R.length+'</b> conciertos en <b>'+Object.keys(ciu).length+'</b> ciudades de <b>'+Object.keys(pai).length+'</b> países desde '+y0+'.';
+ var anios=[];R.forEach(function(x){var a=x.f.slice(0,4);if(anios.indexOf(a)<0)anios.push(a)});anios.reverse();
+ var bx=document.getElementById('anios');['Todos'].concat(anios).forEach(function(a,i){var b=document.createElement('button');b.type='button';b.textContent=a;b.setAttribute('aria-pressed',i===0);b.onclick=function(){bx.querySelectorAll('button').forEach(function(z){z.setAttribute('aria-pressed',z===b)});pintar(a==='Todos'?null:a)};bx.appendChild(b)});
+ var fch=function(x){var d=x.f.split('-');return (x.ap?'':(+d[2])+' de ')+MES[+d[1]-1]+' '+d[0]};
+ var L=window.L,m=null,capa=null;
+ if(L){m=L.map('mapa',{scrollWheelZoom:false,worldCopyJump:true});L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri, HERE, Garmin, &copy; OpenStreetMap',maxZoom:12}).addTo(m)}
+ function pintar(a){var S=R.filter(function(x){return !a||x.f.slice(0,4)===a});
+  if(m){if(capa)m.removeLayer(capa);capa=L.layerGroup().addTo(m);var g={};S.forEach(function(x){(g[x.ciudad]=g[x.ciudad]||[]).push(x)});var pts=[];
+   Object.keys(g).forEach(function(c){var v=g[c],k=v.length,cl=k>=10?'n3':k>=3?'n2':'',sz=k>=10?22:k>=3?16:12;pts.push(v[0].ll);
+    L.marker(v[0].ll,{icon:L.divIcon({className:'',html:'<div class="mk '+cl+'"></div>',iconSize:[sz,sz]})}).bindPopup('<b>'+c+'</b> · '+v[0].pais+'<br>'+k+(k===1?' concierto':' conciertos')+'<br>'+v.slice(-3).reverse().map(function(x){return fch(x)+(x.lugar?', '+x.lugar:'')}).join('<br>')).addTo(capa)});
+   if(pts.length)m.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:a?7:3})}
+  var h='',an='';S.slice().reverse().forEach(function(x){var y=x.f.slice(0,4);if(y!==an){if(an)h+='</ol>';h+='<h4>'+y+'</h4><ol>';an=y}
+   h+='<li><span>'+fch(x).replace(' '+y,'')+'</span><div>'+(x.lugar||x.ciudad)+(x.lugar?', '+x.ciudad:'')+(x.pais!=='Argentina'?' ('+x.pais+')':'')+'<small>'+x.proy+'</small></div></li>'});
+  document.getElementById('lista-r-in').innerHTML=h+(an?'</ol>':'');
+  document.querySelector('#lista-r summary').textContent='Ver las '+S.length+' fechas'+(a?' de '+a:'')}
+ pintar(null);
+})();
+</script>
+<script>
+(function(){var f=document.getElementById('aviso');if(!f)return;var m=f.querySelector('.m'),b=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();var v=f.dato.value.trim(),mail='',wa='';if(v.indexOf('@')>-1)mail=v;else wa=v;
+ if(!v){m.textContent='Dejá tu mail o tu WhatsApp.';return}
+ b.disabled=true;m.textContent='Enviando…';
+ fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:'lara-fichera',mail:mail,wa:wa})})
+ .then(function(r){return r.json()}).then(function(d){b.disabled=false;if(d&&d.ok){m.textContent='Listo. Te avisamos cuando haya fecha cerca tuyo.';f.dato.value='';if(window.fbq)fbq('track','Lead')}else{m.textContent=(d&&d.error)||'No se pudo enviar. Probá de nuevo.'}})
+ .catch(function(){b.disabled=false;m.textContent='No se pudo enviar. Probá de nuevo.'})})})();
+</script>
+<script src="https://vm.semillaredes.com/web/editor.js" defer></script>
+<script src="https://semillaredes.com/assets/idioma.js" defer></script>
+</body>
+</html>
