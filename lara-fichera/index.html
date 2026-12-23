@@ -8,153 +8,201 @@
 <meta property="og:title" content="Lara Fichera · Voz y contrabajo">
 <meta property="og:description" content="Cantante, contrabajista y compositora argentina. Jazz, bolero y canciones de América.">
 <meta property="og:image" content="https://semillaia.com/lara-fichera/img/hero.jpg">
-<meta name="theme-color" content="#1E0B10">
+<meta name="theme-color" content="#120A0C">
 <link rel="icon" href="img/retrato.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{--terciopelo:#1E0B10;--vino:#3E111C;--vino2:#4E1825;--hueso:#F1E6DC;--hueso2:#D9CBC0;--tungsteno:#E3A857;--rosa:#C38B83;--cuerda:rgba(241,230,220,.16);--w:1180px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-html,body{margin:0;background:var(--terciopelo);color:var(--hueso);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+:root{--fondo:#120A0C;--negro:#0B0506;--panel:rgba(11,5,6,.62);--vino:#5E1826;--crema:#F5DDC9;--hueso:#EDE1D6;--hueso2:#C9B8AC;--terra:#B5533A;--terra2:#C8654A;--cobre:#DD8E69;--linea:rgba(245,221,201,.17);--w:1180px;--ser:'Cormorant Garamond','Cormorant',Georgia,serif;--san:'Lato',system-ui,-apple-system,sans-serif;--pinc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 300' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-10%25' y='-40%25' width='120%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .11' numOctaves='2' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='52' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%235E1826'%3E%3Cpath d='M-20 232 C180 150 500 86 820 60 L820 150 C560 160 250 210 -20 292Z' opacity='.92'/%3E%3Cpath d='M40 196 C270 120 540 72 820 34 L820 46 C540 86 280 134 50 208Z' opacity='.5'/%3E%3Cpath d='M120 268 C330 222 560 190 800 176 L800 184 C570 200 340 232 130 276Z' opacity='.4'/%3E%3C/g%3E%3C/svg%3E");--pinc2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 300' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-10%25' y='-40%25' width='120%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .11' numOctaves='2' seed='23'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='52' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%234E141F'%3E%3Cpath d='M-20 232 C180 150 500 86 820 60 L820 150 C560 160 250 210 -20 292Z' opacity='.92'/%3E%3Cpath d='M40 196 C270 120 540 72 820 34 L820 46 C540 86 280 134 50 208Z' opacity='.5'/%3E%3Cpath d='M120 268 C330 222 560 190 800 176 L800 184 C570 200 340 232 130 276Z' opacity='.4'/%3E%3C/g%3E%3C/svg%3E");--onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 28' width='220' height='28' fill='%23C9B8AC'%3E%3Crect x='0' y='3.0' width='2' height='22.0' rx='1'/%3E%3Crect x='5' y='9.5' width='2' height='9.0' rx='1'/%3E%3Crect x='10' y='1.0' width='2' height='26.0' rx='1'/%3E%3Crect x='15' y='12.0' width='2' height='4.0' rx='1'/%3E%3Crect x='20' y='11.0' width='2' height='6.0' rx='1'/%3E%3Crect x='25' y='9.0' width='2' height='10.0' rx='1'/%3E%3Crect x='30' y='11.0' width='2' height='6.0' rx='1'/%3E%3Crect x='35' y='3.0' width='2' height='22.0' rx='1'/%3E%3Crect x='40' y='10.5' width='2' height='7.0' rx='1'/%3E%3Crect x='45' y='12.0' width='2' height='4.0' rx='1'/%3E%3Crect x='50' y='9.0' width='2' height='10.0' rx='1'/%3E%3Crect x='55' y='7.5' width='2' height='13.0' rx='1'/%3E%3Crect x='60' y='12.0' width='2' height='4.0' rx='1'/%3E%3Crect x='65' y='11.0' width='2' height='6.0' rx='1'/%3E%3Crect x='70' y='1.0' width='2' height='26.0' rx='1'/%3E%3Crect x='75' y='1.0' width='2' height='26.0' rx='1'/%3E%3Crect x='80' y='11.0' width='2' height='6.0' rx='1'/%3E%3Crect x='85' y='7.5' width='2' height='13.0' rx='1'/%3E%3Crect x='90' y='11.0' width='2' height='6.0' rx='1'/%3E%3Crect x='95' y='9.0' width='2' height='10.0' rx='1'/%3E%3Crect x='100' y='1.0' width='2' height='26.0' rx='1'/%3E%3Crect x='105' y='12.0' width='2' height='4.0' rx='1'/%3E%3Crect x='110' y='10.5' width='2' height='7.0' rx='1'/%3E%3Crect x='115' y='11.0' width='2' height='6.0' rx='1'/%3E%3Crect x='120' y='7.5' width='2' height='13.0' rx='1'/%3E%3Crect x='125' y='10.5' width='2' height='7.0' rx='1'/%3E%3Crect x='130' y='12.0' width='2' height='4.0' rx='1'/%3E%3Crect x='135' y='10.5' width='2' height='7.0' rx='1'/%3E%3Crect x='140' y='10.5' width='2' height='7.0' rx='1'/%3E%3Crect x='145' y='1.0' width='2' height='26.0' rx='1'/%3E%3Crect x='150' y='12.0' width='2' height='4.0' rx='1'/%3E%3Crect x='155' y='7.5' width='2' height='13.0' rx='1'/%3E%3Crect x='160' y='12.0' width='2' height='4.0' rx='1'/%3E%3Crect x='165' y='9.0' width='2' height='10.0' rx='1'/%3E%3Crect x='170' y='9.5' width='2' height='9.0' rx='1'/%3E%3Crect x='175' y='5.0' width='2' height='18.0' rx='1'/%3E%3Crect x='180' y='1.0' width='2' height='26.0' rx='1'/%3E%3Crect x='185' y='9.5' width='2' height='9.0' rx='1'/%3E%3Crect x='190' y='9.0' width='2' height='10.0' rx='1'/%3E%3Crect x='195' y='11.0' width='2' height='6.0' rx='1'/%3E%3Crect x='200' y='10.5' width='2' height='7.0' rx='1'/%3E%3Crect x='205' y='5.0' width='2' height='18.0' rx='1'/%3E%3Crect x='210' y='9.0' width='2' height='10.0' rx='1'/%3E%3Crect x='215' y='9.5' width='2' height='9.0' rx='1'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+html,body{margin:0;background:var(--fondo);color:var(--hueso);font-family:var(--san);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}a{color:inherit}
-:focus-visible{outline:2px solid var(--tungsteno);outline-offset:3px;border-radius:4px}
-.w{max-width:var(--w);margin:0 auto;padding:0 22px}
-.bod{font-family:'Bodoni Moda',Didot,serif;font-optical-sizing:auto}
-h2{font-family:'Bodoni Moda',Didot,serif;font-style:italic;font-weight:500;font-size:clamp(44px,8vw,88px);line-height:.98;letter-spacing:-.015em;margin:0 0 22px}
+:focus-visible{outline:2px solid var(--cobre);outline-offset:3px;border-radius:3px}
+.w{max-width:var(--w);margin:0 auto;padding:0 22px;position:relative;z-index:1}
 p{margin:0 0 1em}
-.lead{font-size:19px;line-height:1.55;max-width:34em;color:var(--hueso2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--tungsteno);color:#2A0F15;font:600 16px/1 'Hanken Grotesk',sans-serif;text-decoration:none;border:1px solid var(--tungsteno);cursor:pointer}
-.btn:hover{background:#EDB96E}
-.btn.hueco{background:transparent;color:var(--hueso);border-color:rgba(241,230,220,.45)}
-.btn.hueco:hover{border-color:var(--hueso)}
-.sub{display:inline-block;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-weight:500}
-.sub:hover{color:var(--tungsteno)}
-section{padding:96px 0}
-/* las cuatro cuerdas: G D A E */
-.cuerdas{position:absolute;top:0;bottom:0;display:flex;gap:9px;pointer-events:none}
-.cuerdas i{display:block;width:1px;height:100%;background:var(--cuerda)}
-.cuerdas i:nth-child(1){width:1px}.cuerdas i:nth-child(2){width:1.3px}.cuerdas i:nth-child(3){width:1.7px}.cuerdas i:nth-child(4){width:2.1px}
+h2{font-family:var(--ser);font-style:italic;font-weight:500;font-size:clamp(42px,6vw,60px);line-height:.95;letter-spacing:-.01em;margin:0;color:var(--crema)}
+h2::after{content:"";display:block;width:54px;height:2px;background:var(--terra2);margin-top:16px}
+.lead{font-size:17px;line-height:1.55;max-width:36em;color:var(--hueso2)}
+.kick{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--hueso2);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;border-radius:3px;background:var(--terra);color:#FBEBDD;font:700 15px/1 var(--san);letter-spacing:.02em;text-decoration:none;border:1px solid var(--terra);cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--terra2);border-color:var(--terra2)}
+.btn.hueco{background:transparent;color:var(--crema);border-color:rgba(245,221,201,.75);font-weight:400}
+.btn.hueco:hover{border-color:var(--cobre);color:var(--cobre)}
+.btn .fl,.sub .fl{font-size:18px;line-height:1}
+.btn.pl::before{content:"";border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.sub{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-bottom:1px solid var(--terra2);padding-bottom:3px;color:var(--cobre);font-size:15px}
+.sub:hover{color:var(--crema)}
+section{position:relative;padding:54px 0;overflow:hidden;border-top:1px solid rgba(245,221,201,.06)}
+.fila{display:grid;gap:26px}
+@media(min-width:900px){section{padding:70px 0}.fila{grid-template-columns:250px 1fr;gap:44px;align-items:start}.fila.c{align-items:center}}
+/* pinceladas */
+.p1::before,.p2::before,.p3::after,.hero::before{content:"";position:absolute;z-index:0;pointer-events:none;background:var(--pinc) no-repeat center/100% 100%;opacity:.85}
+.p1::before{width:min(96vw,760px);height:230px;right:-120px;top:-70px}
+.p2::before{width:min(96vw,720px);height:240px;left:-170px;top:-60px;transform:scaleX(-1);background-image:var(--pinc2)}
+.p3::after{width:min(96vw,700px);height:220px;right:-150px;bottom:-90px;background-image:var(--pinc2);transform:rotate(180deg) scaleX(-1)}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .25s}
-nav.solido{background:rgba(30,11,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--cuerda)}
+nav.solido{background:rgba(18,10,12,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
 nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-nav .marca{font-family:'Bodoni Moda',serif;font-style:italic;font-size:23px;text-decoration:none}
-nav ul{display:none;list-style:none;margin:0;padding:0;gap:26px}
-nav ul a{text-decoration:none;font-size:15px;color:var(--hueso2)}nav ul a:hover{color:var(--hueso)}
-nav .ham{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;margin-right:-10px;color:var(--hueso)}
+nav .marca{font-family:var(--ser);font-weight:700;font-size:25px;text-decoration:none;color:var(--crema)}
+nav ul{display:none;list-style:none;margin:0;padding:0;gap:30px}
+nav ul a{text-decoration:none;font-size:15px;color:var(--hueso)}nav ul a:hover{color:var(--cobre)}
+nav .ham{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;margin-right:-10px;color:var(--crema)}
 nav .ham span{display:block;width:24px;height:1.5px;background:currentColor;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor}
-nav.abierto{background:var(--terciopelo)}
-nav.abierto ul{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--terciopelo);padding:10px 22px 26px;gap:4px;border-bottom:1px solid var(--cuerda)}
-nav.abierto ul a{display:block;padding:12px 0;font-size:19px;color:var(--hueso)}
+nav.abierto{background:var(--fondo)}
+nav.abierto ul{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--fondo);padding:10px 22px 26px;gap:4px;border-bottom:1px solid var(--linea)}
+nav.abierto ul a{display:block;padding:12px 0;font:italic 500 26px var(--ser);color:var(--crema)}
 @media(min-width:900px){nav ul{display:flex}nav .ham{display:none}}
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0;overflow:hidden;isolation:isolate}
-.hero .foto{position:absolute;inset:0;z-index:-2}
-.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,11,16,.15) 0%,rgba(30,11,16,0) 30%,rgba(30,11,16,.55) 62%,var(--terciopelo) 100%)}
-.hero .cuerdas{right:22px}
-.hero .w{width:100%;padding-bottom:42px}
-.hero h1{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:clamp(78px,23vw,230px);line-height:.82;letter-spacing:-.035em;margin:0 0 22px}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--negro)}
+.hero::before{width:min(110vw,820px);height:300px;right:-160px;bottom:40px;z-index:-1}
+.hero .foto{position:relative;aspect-ratio:4/4.6;z-index:-2}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,5,6,.45) 0%,rgba(11,5,6,0) 22%,rgba(11,5,6,0) 48%,rgba(11,5,6,.82) 82%,var(--negro) 100%)}
+.hero .tx{position:relative;margin-top:-178px;padding:0 22px 44px}
+.hero h1{font-family:var(--ser);font-style:italic;font-weight:600;font-size:clamp(70px,21vw,104px);line-height:.8;letter-spacing:-.02em;margin:0 0 14px;color:var(--crema);text-shadow:0 2px 30px rgba(11,5,6,.55)}
 .hero h1 span{display:block}
-.hero h1 span+span{padding-left:.42em}
-.hero .que{font-size:19px;max-width:24em;margin:0 0 26px;color:var(--hueso)}
-.hero .acc{display:flex;flex-wrap:wrap;gap:12px}
-.prox{display:flex;align-items:flex-start;gap:14px;margin-top:30px;padding-top:18px;border-top:1px solid var(--cuerda);font-size:15px;color:var(--hueso2)}
-.prox b{color:var(--hueso);font-weight:600}
-.prox .pul{width:9px;height:9px;border-radius:50%;background:var(--tungsteno);box-shadow:0 0 0 0 rgba(227,168,87,.6);animation:pul 2.4s infinite;flex:none;margin-top:7.5px}
-@keyframes pul{70%{box-shadow:0 0 0 10px rgba(227,168,87,0)}100%{box-shadow:0 0 0 0 rgba(227,168,87,0)}}
-@media(min-width:900px){.hero{align-items:center}.hero .foto{left:38%}.hero::after{background:linear-gradient(90deg,var(--terciopelo) 34%,rgba(30,11,16,.65) 48%,rgba(30,11,16,0) 70%),linear-gradient(0deg,var(--terciopelo) 0%,rgba(30,11,16,0) 22%)}.hero .w{padding-bottom:0}.hero h1{font-size:clamp(120px,15vw,210px)}}
+.hero .rol{font:italic 500 clamp(27px,7vw,34px)/1.1 var(--ser);color:var(--cobre);margin:0 0 18px;padding-left:6px}
+.hero .rol::after{content:"";display:block;width:34px;height:2px;background:var(--terra2);margin-top:18px}
+.hero .que{font-size:18px;line-height:1.45;max-width:20em;margin:0 0 24px;color:var(--hueso)}
+.hero .acc{display:grid;gap:12px}
+.prox{display:flex;align-items:flex-start;gap:12px;margin-top:26px;padding-top:16px;border-top:1px solid var(--linea);font-size:15px;color:var(--hueso2)}
+.prox b{color:var(--crema);font-weight:700}
+.prox .pul{width:9px;height:9px;border-radius:50%;background:var(--cobre);box-shadow:0 0 0 0 rgba(221,142,105,.6);animation:pul 2.4s infinite;flex:none;margin-top:7.5px}
+@keyframes pul{70%{box-shadow:0 0 0 10px rgba(221,142,105,0)}100%{box-shadow:0 0 0 0 rgba(221,142,105,0)}}
+@media(min-width:900px){
+ .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;min-height:min(94vh,860px)}
+ .hero::before{top:70px;bottom:auto;right:-140px;height:330px}
+ .hero .foto{aspect-ratio:auto;height:100%;min-height:min(94vh,860px)}
+ .hero .foto img{position:absolute;inset:0;object-position:50% 16%}
+ .hero .foto::after{background:linear-gradient(90deg,rgba(11,5,6,0) 52%,rgba(11,5,6,.7) 84%,var(--negro) 100%),linear-gradient(0deg,var(--negro) 0%,rgba(11,5,6,0) 20%),linear-gradient(180deg,rgba(11,5,6,.5) 0%,rgba(11,5,6,0) 18%)}
+ .hero .tx{margin:0;padding:96px 40px 56px 6px;max-width:600px}
+ .hero h1{font-size:clamp(104px,10.6vw,150px);margin-bottom:10px}
+ .hero .rol{font-size:40px;padding-left:22px}
+ .hero .que{font-size:20px}
+ .hero .acc{display:flex;flex-wrap:wrap}
+}
 /* escuchar */
-.escuchar{background:var(--terciopelo)}
-.escuchar .grid{display:grid;gap:28px}
-.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden;border-radius:6px}
-.yt img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .2s}
+.tema{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;width:100%;text-align:left;border:1px solid var(--linea);background:var(--panel);padding:14px;border-radius:3px;color:inherit;font:inherit;cursor:pointer}
+.tema:hover{border-color:rgba(221,142,105,.6)}
+.tema img{width:96px;height:96px;object-fit:cover}
+.tema b{display:block;font:600 25px/1.1 var(--ser);color:var(--crema)}
+.tema small{display:block;font-size:14px;color:var(--hueso2);margin-top:2px}
+.tema .ctl{display:flex;align-items:center;gap:12px;margin-top:10px}
+.tema .bp{width:42px;height:42px;border-radius:50%;background:var(--terra);display:grid;place-items:center;flex:none}
+.tema .bp::after{content:"";border-left:13px solid #FBEBDD;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.tema .onda{flex:1;height:28px;background:var(--onda) repeat-x left center/auto 100%;opacity:.7;min-width:0}
+.tema .dur{font-size:13px;color:var(--hueso2);white-space:nowrap}
+.pant{position:relative;aspect-ratio:16/9;background:#000;border-radius:3px;overflow:hidden}
+.pant iframe,.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.escuchar .lead{margin:16px 0 0}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden;border-radius:3px}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}
 .yt:hover img{opacity:1}
-.yt .play{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:var(--tungsteno);display:grid;place-items:center}
-.yt .play::after{content:"";border-left:20px solid #2A0F15;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
-.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vt{margin:12px 0 0;font-size:15px;color:var(--hueso2)}.vt b{color:var(--hueso);font-weight:600}
-.mas{display:grid;grid-template-columns:1fr;gap:18px;margin-top:30px}
-.mas .yt .play{width:52px;height:52px;margin:-26px 0 0 -26px}.mas .yt .play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
-.spot{border-radius:12px;overflow:hidden;background:var(--vino)}
-.spot iframe{display:block;width:100%;height:452px;border:0}
-@media(min-width:900px){.escuchar .grid{grid-template-columns:1.45fr 1fr;align-items:start}.mas{grid-template-columns:repeat(3,1fr)}}
+.yt .play{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--terra);display:grid;place-items:center}
+.yt .play::after{content:"";border-left:13px solid #FBEBDD;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.vt{margin:8px 0 0;font-size:14px;line-height:1.3;color:var(--hueso2)}.vt b{color:var(--hueso);font-weight:700}
+.mas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.spot{margin-top:26px;border-radius:12px;overflow:hidden}
+.spot iframe{display:block;width:100%;height:152px;border:0}
+.escuchar .lnks{margin:18px 0 0;display:flex;gap:24px;flex-wrap:wrap}
 /* proyectos */
-.proyectos{background:var(--vino)}
-.pr{display:grid;gap:18px;padding:34px 0;border-top:1px solid var(--cuerda)}
-.pr:last-child{border-bottom:1px solid var(--cuerda)}
-.pr img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
-.pr h3{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:38px;line-height:1.02;margin:0 0 6px}
-.pr .con{font-size:15px;color:var(--rosa);margin:0 0 12px}
-.pr p{color:var(--hueso2);max-width:36em}
-@media(min-width:900px){.pr{grid-template-columns:340px 1fr;gap:44px;align-items:center}.pr h3{font-size:46px}}
+.proyectos .cab{display:grid;gap:14px;margin-bottom:28px}
+.prs{display:grid;gap:12px}
+.pr{border:1px solid var(--linea);background:var(--panel);border-radius:3px;overflow:hidden}
+.pr summary{list-style:none;display:grid;grid-template-columns:104px 1fr auto;gap:16px;align-items:center;cursor:pointer;padding-right:16px;min-height:104px}
+.pr summary::-webkit-details-marker{display:none}
+.pr summary img{width:104px;height:100%;min-height:104px;object-fit:cover;align-self:stretch}
+.pr .cap{padding:12px 0}
+.pr h3{font:600 25px/1.05 var(--ser);margin:0 0 6px;color:var(--crema)}
+.pr .con{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--hueso2);line-height:1.5}
+.pr .fl{font-size:22px;color:var(--cobre);transition:transform .2s}
+.pr[open] .fl{transform:rotate(90deg)}
+.pr:hover{border-color:rgba(221,142,105,.55)}
+.pr .det{padding:16px 18px 20px;border-top:1px solid var(--linea)}
+.pr .det p{color:var(--hueso);font-size:16px;margin:0 0 12px}.pr .det p:last-child{margin:0}
+@media(min-width:900px){
+ .proyectos .cab{grid-template-columns:250px 1fr;gap:44px;align-items:end}
+ .prs{grid-template-columns:repeat(4,1fr);gap:16px;align-items:start;padding-left:120px}
+ .pr summary{display:block;position:relative;padding:0;min-height:0}
+ .pr summary img{width:100%;height:auto;min-height:0;aspect-ratio:3/3.5}
+ .pr summary .cap{display:block;position:relative;margin-top:-74px;padding:60px 18px 18px;background:linear-gradient(180deg,rgba(11,5,6,0),rgba(11,5,6,.96) 58px)}
+ .pr h3{font-size:29px}
+ .pr .cap{min-height:196px;padding-top:60px}
+ .pr .fl{display:block;padding:8px 18px 16px;transform-origin:10px 50%}
+}
 /* fechas */
-.fechas .grid{display:grid;gap:34px}
-#sr-fechas .lista{display:flex;flex-direction:column}
-#sr-fechas .fe{display:grid;grid-template-columns:74px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--cuerda);text-decoration:none}
-#sr-fechas .fe:first-child{border-top:1px solid var(--cuerda)}
-#sr-fechas .dia{display:flex;flex-direction:column;align-items:center;justify-content:center;width:74px;height:74px;border:1px solid rgba(227,168,87,.55);border-radius:50%}
-#sr-fechas .dia b{font-family:'Bodoni Moda',serif;font-size:30px;line-height:1;font-weight:500}
-#sr-fechas .dia small{font-size:12px;color:var(--tungsteno);margin-top:2px}
-#sr-fechas .tit{font-size:18px;font-weight:500;line-height:1.3}
-#sr-fechas .tit small{display:block;font-size:14px;color:var(--hueso2);font-weight:400;margin-top:3px}
-#sr-fechas .lnk{font-size:14px;color:var(--tungsteno);font-weight:600}
-#sr-fechas .nada{font-family:'Bodoni Moda',serif;font-style:italic;font-size:26px;color:var(--hueso2)}
-.aviso{background:var(--vino);border-radius:14px;padding:24px}
-.aviso p.t{font-family:'Bodoni Moda',serif;font-style:italic;font-size:26px;line-height:1.15;margin:0 0 8px}
-.aviso p.s{font-size:15px;color:var(--hueso2);margin:0 0 16px}
+#sr-fechas .lista{display:grid;gap:12px}
+#sr-fechas .fe{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;padding:16px 18px;border:1px solid var(--linea);background:var(--panel);text-decoration:none;border-radius:3px}
+#sr-fechas .dia{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding-right:18px;border-right:1px solid var(--terra2)}
+#sr-fechas .dia b{font:600 42px/.9 var(--ser);color:var(--crema);font-variant-numeric:lining-nums}
+#sr-fechas .dia small{font-size:13px;letter-spacing:.16em;color:var(--hueso);margin-top:6px}
+#sr-fechas .tit{font:600 23px/1.15 var(--ser);color:var(--crema)}
+#sr-fechas .tit small{display:block;font:400 12px/1.4 var(--san);letter-spacing:.14em;text-transform:uppercase;color:var(--hueso2);margin-top:6px}
+#sr-fechas .lnk{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;background:var(--terra);color:#FBEBDD;font:700 15px var(--san);border-radius:3px}
+#sr-fechas a.fe:hover .lnk{background:var(--terra2)}
+#sr-fechas .nada{font:italic 500 28px var(--ser);color:var(--hueso2);margin:0}
+.aviso{margin-top:18px;border:1px solid var(--linea);border-radius:3px;padding:20px 18px;background:rgba(94,24,38,.28)}
+.aviso p.t{font:italic 500 26px/1.1 var(--ser);color:var(--crema);margin:0 0 6px}
+.aviso p.s{font-size:15px;color:var(--hueso2);margin:0 0 14px}
 .aviso .fila{display:flex;flex-direction:column;gap:10px}
-.aviso input{height:52px;border-radius:999px;border:1px solid rgba(241,230,220,.3);background:rgba(0,0,0,.25);color:var(--hueso);padding:0 20px;font:16px 'Hanken Grotesk',sans-serif}
-.aviso input::placeholder{color:rgba(241,230,220,.55)}
-.aviso .m{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--tungsteno)}
-@media(min-width:900px){.fechas .grid{grid-template-columns:1.3fr 1fr;align-items:start}.aviso .fila{flex-direction:row}.aviso input{flex:1}}
+.aviso input{height:50px;border-radius:3px;border:1px solid rgba(245,221,201,.3);background:rgba(11,5,6,.5);color:var(--hueso);padding:0 16px;font:16px var(--san);min-width:0}
+.aviso input::placeholder{color:rgba(237,225,214,.55)}
+.aviso .m{min-height:20px;margin:10px 0 0;font-size:14px;color:var(--cobre)}
+@media(min-width:700px){#sr-fechas .fe{grid-template-columns:auto 1fr auto}#sr-fechas .lnk{grid-column:auto}.aviso .fila{flex-direction:row}.aviso input{flex:1}}
 /* recorrido */
-.recorrido{background:var(--terciopelo);padding-bottom:70px}
-.cifras{font-family:'Bodoni Moda',serif;font-size:clamp(26px,4.2vw,40px);line-height:1.2;margin:0 0 26px;max-width:22em}
-.cifras b{font-weight:600;color:var(--tungsteno);font-style:normal}
-.anios{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.cifras{font:500 clamp(25px,3.4vw,32px)/1.25 var(--ser);margin:0;max-width:24em;color:var(--hueso);font-variant-numeric:lining-nums}
+.cifras b{font-weight:700;color:var(--cobre)}
+.anios{display:flex;gap:8px;overflow-x:auto;padding:28px 0 14px;scrollbar-width:none}
 .anios::-webkit-scrollbar{display:none}
-.anios button{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(241,230,220,.3);background:transparent;color:var(--hueso2);font:500 15px 'Hanken Grotesk',sans-serif;cursor:pointer}
-.anios button[aria-pressed="true"]{background:var(--hueso);color:var(--terciopelo);border-color:var(--hueso)}
-#mapa{height:440px;border-radius:12px;background:#1a0a0e;z-index:1}
-.leaflet-container{font-family:'Hanken Grotesk',sans-serif}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--hueso);color:var(--terciopelo)}
+.anios button{flex:none;height:40px;padding:0 16px;border-radius:3px;border:1px solid rgba(245,221,201,.3);background:transparent;color:var(--hueso2);font:400 15px var(--san);cursor:pointer}
+.anios button[aria-pressed="true"]{background:var(--terra);color:#FBEBDD;border-color:var(--terra)}
+#mapa{height:400px;border-radius:3px;background:#140a0d;z-index:1;border:1px solid var(--linea)}
+.leaflet-container{font-family:var(--san)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--hueso);color:var(--fondo)}
 .leaflet-popup-content{margin:12px 14px;font-size:14px;line-height:1.45}
-.mk{width:12px;height:12px;border-radius:50%;background:var(--tungsteno);border:2px solid var(--terciopelo);box-shadow:0 0 0 1px var(--tungsteno)}
+.mk{width:12px;height:12px;border-radius:50%;background:var(--cobre);border:2px solid var(--fondo);box-shadow:0 0 0 1px var(--cobre)}
 .mk.n2{width:16px;height:16px}.mk.n3{width:22px;height:22px}
-.lista-r{margin-top:24px}
-.lista-r summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;align-items:center;gap:10px}
+.lista-r{margin-top:18px}
+.lista-r summary{cursor:pointer;padding:10px 0;list-style:none;display:inline-flex;align-items:center;gap:10px;color:var(--cobre);border-bottom:1px solid var(--terra2);font-size:15px}
 .lista-r summary::-webkit-details-marker{display:none}
-.lista-r summary::before{content:"+";display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid rgba(241,230,220,.35);font-weight:400}
-.lista-r[open] summary::before{content:"−"}
+.lista-r summary::after{content:"→";font-size:18px}
+.lista-r[open] summary::after{content:"↑"}
 .lista-r ol{list-style:none;margin:6px 0 0;padding:0;columns:1}
-.lista-r li{break-inside:avoid;display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--cuerda);font-size:15px}
-.lista-r li span{color:var(--hueso2)}.lista-r li small{display:block;color:var(--rosa);font-size:13px}
-.lista-r h4{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:500;font-size:30px;margin:22px 0 4px}
+.lista-r li{break-inside:avoid;display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.lista-r li span{color:var(--hueso2)}.lista-r li small{display:block;color:var(--cobre);font-size:13px}
+.lista-r h4{font:italic 500 32px var(--ser);margin:22px 0 4px;color:var(--crema)}
 @media(min-width:900px){.lista-r ol{columns:2;column-gap:40px}}
 /* sobre */
-.sobre{background:var(--hueso);color:#2A1016}
-.sobre h2{color:var(--vino)}
-.sobre .grid{display:grid;gap:34px}
-.sobre img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05);border-radius:4px}
-.sobre p{max-width:36em;font-size:18px;line-height:1.65}
-.sobre .cita{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(28px,4.4vw,40px);line-height:1.15;color:var(--vino);margin:10px 0 24px;max-width:18em}
-@media(min-width:900px){.sobre .grid{grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}}
+.sobre .grid{display:grid;gap:28px}
+.sobre .ret{max-width:360px;margin:0 auto;width:86%}
+.sobre .ret img{width:100%;aspect-ratio:1/1.02;object-fit:cover;object-position:50% 22%;border-radius:58% 42% 47% 53%/50% 56% 44% 50%}
+.sobre h2{margin-bottom:22px}
+.sobre p{max-width:36em;font-size:17px;line-height:1.65}
+.sobre .cita{font:italic 500 clamp(26px,3.6vw,32px)/1.15 var(--ser);color:var(--cobre);margin:0 0 16px;max-width:18em}
+.hist summary{list-style:none;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border:1px solid var(--terra2);border-radius:3px;cursor:pointer;color:var(--crema);font-size:15px;margin-top:6px}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary:hover{color:var(--cobre)}
+.hist[open] summary{display:none}
+@media(min-width:900px){.sobre .grid{grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}.sobre .ret{max-width:440px;width:100%}}
 /* galeria */
-.galeria{padding:0;background:var(--terciopelo)}
+.galeria{padding:0 0 48px;border-top:0}
 .tira{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px;scrollbar-width:none}
 .tira::-webkit-scrollbar{display:none}
-.tira img{flex:none;height:min(62vh,520px);width:auto;scroll-snap-align:center;border-radius:4px}
-.tira-pie{max-width:var(--w);margin:14px auto 0;padding:0 22px;font-size:14px;color:var(--hueso2)}
+.tira img{flex:none;height:min(52vh,440px);width:auto;scroll-snap-align:center;border-radius:3px}
+.tira-pie{max-width:var(--w);margin:12px auto 0;padding:0 22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--hueso2)}
 /* contacto */
-.contacto{text-align:left}
-.mail{display:inline-block;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(21px,5.5vw,58px);line-height:1.15;text-decoration:none;border-bottom:1px solid rgba(227,168,87,.6);overflow-wrap:anywhere;margin:8px 0 34px}
-.mail:hover{color:var(--tungsteno)}
-.redes{display:flex;flex-wrap:wrap;gap:10px}
-.redes a{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(241,230,220,.32);text-decoration:none;font-weight:500}
-.redes a:hover{border-color:var(--tungsteno);color:var(--tungsteno)}
-footer{padding:34px 0 40px;border-top:1px solid var(--cuerda);font-size:14px;color:var(--hueso2)}
+.cto{display:grid;gap:22px}
+.contacto .lead{margin:14px 0 0;font-size:15px}
+.mail{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font-size:clamp(15px,4.3vw,20px);overflow-wrap:anywhere;color:var(--hueso)}
+.mail svg{flex:none;color:var(--cobre)}
+.mail:hover{color:var(--cobre)}
+.redes{display:flex;flex-wrap:wrap;gap:8px}
+.redes a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);color:var(--crema)}
+.redes a:hover{border-color:var(--cobre);color:var(--cobre)}
+@media(min-width:900px){.cto{grid-template-columns:250px 1fr auto;gap:0;align-items:center}.cto>*+*{padding-left:44px;border-left:1px solid var(--terra2)}.cto .m2{padding-right:44px}}
+footer{padding:28px 0 36px;border-top:1px solid var(--linea);font-size:14px;color:var(--hueso2)}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer a{color:var(--hueso)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -180,71 +228,67 @@ footer a{color:var(--hueso)}
 
 <header class="hero" id="inicio">
   <div class="foto"><img src="img/hero.jpg" alt="Lara Fichera cantando con su contrabajo, bajo una luz roja" fetchpriority="high"></div>
-  <div class="cuerdas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="w">
+  <div class="tx">
     <h1><span>Lara</span><span>Fichera</span></h1>
-    <p class="que">Voz y contrabajo. Jazz, bolero y canciones de América, de La Plata al mundo.</p>
-    <div class="acc"><a class="btn" href="#escuchar">Escuchar</a><a class="btn hueco" href="#fechas">Ver fechas</a></div>
+    <p class="rol">Voz y contrabajo</p>
+    <p class="que">Jazz, bolero y canciones de América, de La Plata al mundo.</p>
+    <div class="acc"><a class="btn pl" href="#escuchar">Escuchar ahora</a><a class="btn hueco" href="#proyectos">Ver proyectos <span class="fl" aria-hidden="true">→</span></a></div>
     <div class="prox" id="prox" hidden><span class="pul" aria-hidden="true"></span><span id="prox-t"></span></div>
   </div>
 </header>
 
-<section class="escuchar" id="escuchar">
-  <div class="w">
+<section class="escuchar p1" id="escuchar">
+  <div class="w fila">
     <h2>Escuchar</h2>
-    <p class="lead">«Ese Momento» es su proyecto a voz y contrabajo: boleros, jazz y canciones que la llevaron a recorrer Europa en 2025.</p>
-    <div class="grid" style="margin-top:34px">
-      <div>
-        <button class="yt" type="button" data-v="nsefMgxiSZY" aria-label="Ver el video de Ese Momento"><img src="https://i.ytimg.com/vi/nsefMgxiSZY/maxresdefault.jpg" alt="" loading="lazy"><span class="play"></span></button>
-        <p class="vt"><b>Ese Momento</b>, de Armando Manzanero. Voz y contrabajo.</p>
-        <div class="mas">
-          <div><button class="yt" type="button" data-v="gE86FUqr4SM" aria-label="Ver Inútil Paisaje"><img src="https://i.ytimg.com/vi/gE86FUqr4SM/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><p class="vt"><b>Inútil Paisaje</b></p></div>
-          <div><button class="yt" type="button" data-v="hbtVa-ug8Sg" aria-label="Ver The Peacocks"><img src="https://i.ytimg.com/vi/hbtVa-ug8Sg/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><p class="vt"><b>The Peacocks</b></p></div>
-          <div><button class="yt" type="button" data-v="2S_7bnHSArQ" aria-label="Ver Round Midnight"><img src="https://i.ytimg.com/vi/2S_7bnHSArQ/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><p class="vt"><b>Round Midnight</b>, con Andrés Martínez</p></div>
-        </div>
+    <div>
+      <button class="tema" id="tema" type="button" data-v="nsefMgxiSZY" aria-label="Ver el video de Ese Momento">
+        <img src="https://i.ytimg.com/vi/nsefMgxiSZY/mqdefault.jpg" alt="" loading="lazy">
+        <span><b>Ese Momento</b><small>Lara Fichera</small>
+          <span class="ctl"><span class="bp" aria-hidden="true"></span><span class="onda" aria-hidden="true"></span><span class="dur">Ver video</span></span></span>
+      </button>
+      <div class="pant" id="pant" hidden></div>
+      <p class="lead">«Ese Momento» es su proyecto a voz y contrabajo: boleros, jazz y canciones que la llevaron a recorrer Europa en 2025.</p>
+      <div class="mas">
+        <div><button class="yt" type="button" data-v="gE86FUqr4SM" aria-label="Ver Inútil Paisaje"><img src="https://i.ytimg.com/vi/gE86FUqr4SM/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><p class="vt"><b>Inútil Paisaje</b></p></div>
+        <div><button class="yt" type="button" data-v="hbtVa-ug8Sg" aria-label="Ver The Peacocks"><img src="https://i.ytimg.com/vi/hbtVa-ug8Sg/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><p class="vt"><b>The Peacocks</b></p></div>
+        <div><button class="yt" type="button" data-v="2S_7bnHSArQ" aria-label="Ver Round Midnight"><img src="https://i.ytimg.com/vi/2S_7bnHSArQ/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><p class="vt"><b>Round Midnight</b>, con Andrés Martínez</p></div>
       </div>
-      <div>
-        <div class="spot"><iframe src="https://open.spotify.com/embed/artist/1dIIkUPdsBOQjjY7lww5HD?utm_source=generator&theme=0" title="Lara Fichera en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
-        <p style="margin-top:18px;display:flex;gap:22px;flex-wrap:wrap"><a class="sub" href="https://open.spotify.com/artist/1dIIkUPdsBOQjjY7lww5HD" target="_blank" rel="noopener">Seguir en Spotify ↗</a><a class="sub" href="https://www.youtube.com/@LaraFichera" target="_blank" rel="noopener">Más en YouTube ↗</a></p>
-      </div>
+      <div class="spot"><iframe src="https://open.spotify.com/embed/artist/1dIIkUPdsBOQjjY7lww5HD?utm_source=generator&theme=0" title="Lara Fichera en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+      <p class="lnks"><a class="sub" href="https://open.spotify.com/artist/1dIIkUPdsBOQjjY7lww5HD" target="_blank" rel="noopener">Seguir en Spotify ↗</a><a class="sub" href="https://www.youtube.com/@LaraFichera" target="_blank" rel="noopener">Más en YouTube ↗</a></p>
     </div>
   </div>
 </section>
 
-<section class="proyectos" id="proyectos">
+<section class="proyectos p2" id="proyectos">
   <div class="w">
-    <h2>Proyectos</h2>
-    <div style="margin-top:30px">
-      <article class="pr">
-        <img src="img/g7.jpg" alt="Lara Fichera con su contrabajo en Ese Momento" loading="lazy">
-        <div><h3>Ese Momento</h3><p class="con">Voz y contrabajo</p>
-          <p>Boleros, jazz y canciones de toda América, solo con su voz y el contrabajo. Con este proyecto hizo su primera gira por Europa en 2025: 22 conciertos en España, Suiza, Alemania, Francia e Italia.</p>
+    <div class="cab"><h2>Proyectos</h2><p class="kick">Distintos formatos, un mismo universo sonoro</p></div>
+    <div class="prs">
+      <details class="pr">
+        <summary><img src="img/g7.jpg" alt="Lara Fichera con su contrabajo en Ese Momento" loading="lazy"><div class="cap"><h3>Ese Momento</h3><span class="con">Voz y contrabajo</span></div><span class="fl" aria-hidden="true">→</span></summary>
+        <div class="det"><p>Boleros, jazz y canciones de toda América, solo con su voz y el contrabajo. Con este proyecto hizo su primera gira por Europa en 2025: 22 conciertos en España, Suiza, Alemania, Francia e Italia.</p>
           <a class="sub" href="https://drive.google.com/drive/folders/1Vpmcy8gswVHP5wvff2yDPF0fedzc0SUm?usp=drive_link" target="_blank" rel="noopener">Ver el dossier ↗</a></div>
-      </article>
-      <article class="pr">
-        <img src="img/g10.jpg" alt="Lara Fichera Trío en vivo" loading="lazy">
-        <div><h3>Lara Fichera Trío</h3><p class="con">Con Andrés Martínez en piano y Pablo Bianchetto en batería</p>
-          <p>El trío con el que grabó «En el filo» (2022), su primer disco. Standards de jazz y bossa como «The Peacocks», «Round Midnight» o «Inútil paisaje», con el swing de los clubes de La Plata y Buenos Aires.</p>
+      </details>
+      <details class="pr">
+        <summary><img src="img/g10.jpg" alt="Lara Fichera Trío en vivo" loading="lazy"><div class="cap"><h3>Lara Fichera Trío</h3><span class="con">Con Andrés Martínez en piano y Pablo Bianchetto en batería</span></div><span class="fl" aria-hidden="true">→</span></summary>
+        <div class="det"><p>El trío con el que grabó «En el filo» (2022), su primer disco. Standards de jazz y bossa como «The Peacocks», «Round Midnight» o «Inútil paisaje», con el swing de los clubes de La Plata y Buenos Aires.</p>
           <a class="sub" href="https://open.spotify.com/album/4ZqKsZvwSgW4kaXSfBt5JI" target="_blank" rel="noopener">Escuchar «En el filo» ↗</a></div>
-      </article>
-      <article class="pr">
-        <img src="img/g2.jpg" alt="Lara Fichera y Andrés Beeuwsaert en concierto" loading="lazy">
-        <div><h3>Con Andrés Beeuwsaert</h3><p class="con">Músicas del mundo y jazz</p>
-          <p>Un dúo con el pianista Andrés Beeuwsaert que cerró el Festival de Jazz de Cariló 2025, pasó por Barcelona y recorrió Chubut en la Gira Patagónica 2026.</p></div>
-      </article>
-      <article class="pr">
-        <img src="img/g13.jpg" alt="Argentas Jazz Trío en vivo" loading="lazy">
-        <div><h3>Argentas Jazz Trío</h3><p class="con">Con Yamile Burich en saxos y Ornella Contreras en piano</p>
-          <p>Jazz argentino entre amigas, nacido en 2024, con presentaciones en el Centro Cultural Recoleta y en el ciclo EJazz de El Sótano.</p></div>
-      </article>
+      </details>
+      <details class="pr">
+        <summary><img src="img/g2.jpg" alt="Lara Fichera y Andrés Beeuwsaert en concierto" loading="lazy"><div class="cap"><h3>Con Andrés Beeuwsaert</h3><span class="con">Músicas del mundo y jazz</span></div><span class="fl" aria-hidden="true">→</span></summary>
+        <div class="det"><p>Un dúo con el pianista Andrés Beeuwsaert que cerró el Festival de Jazz de Cariló 2025, pasó por Barcelona y recorrió Chubut en la Gira Patagónica 2026.</p></div>
+      </details>
+      <details class="pr">
+        <summary><img src="img/g13.jpg" alt="Argentas Jazz Trío en vivo" loading="lazy"><div class="cap"><h3>Argentas Jazz Trío</h3><span class="con">Con Yamile Burich en saxos y Ornella Contreras en piano</span></div><span class="fl" aria-hidden="true">→</span></summary>
+        <div class="det"><p>Jazz argentino entre amigas, nacido en 2024, con presentaciones en el Centro Cultural Recoleta y en el ciclo EJazz de El Sótano.</p></div>
+      </details>
     </div>
   </div>
 </section>
 
-<section class="fechas" id="fechas">
-  <div class="w">
+<section class="fechas p1" id="fechas">
+  <div class="w fila">
     <h2>Próximas fechas</h2>
-    <div class="grid" style="margin-top:30px">
+    <div>
       <div id="sr-fechas"><!-- sr-fechas -->
 <div class="lista">
 <div class="fe"><span class="dia"><b>7</b><small>ENE</small></span><span class="tit">Festival de Jazz de Cariló · invitada del Lito Vitale Trío<small>jueves 7 de ene 2027</small></span></div>
@@ -264,23 +308,24 @@ footer a{color:var(--hueso)}
 
 <section class="recorrido" id="recorrido">
   <div class="w">
-    <h2>El recorrido</h2>
-    <p class="cifras" id="cifras"></p>
+    <div class="fila c"><h2>Recorrido</h2><p class="cifras" id="cifras"></p></div>
     <div class="anios" id="anios" role="group" aria-label="Filtrar por año"></div>
     <div id="mapa" aria-label="Mapa de los conciertos de Lara Fichera"></div>
     <details class="lista-r" id="lista-r"><summary>Ver todas las fechas</summary><div id="lista-r-in"></div></details>
   </div>
 </section>
 
-<section class="sobre" id="sobre">
+<section class="sobre p2 p3" id="sobre">
   <div class="w grid">
-    <img src="img/retrato.jpg" alt="Retrato de Lara Fichera sentada junto a su contrabajo" loading="lazy">
+    <div class="ret"><img src="img/retrato.jpg" alt="Retrato de Lara Fichera sentada junto a su contrabajo" loading="lazy"></div>
     <div>
       <h2>Sobre Lara</h2>
       <p class="cita">Creció cantando en el pub de su familia, en La Plata.</p>
       <p>Lara Fichera es cantante, contrabajista y compositora. Empezó con la guitarra a los 4 años en el Conservatorio Gilardo Gilardi y descubrió el contrabajo en el Bachillerato de Bellas Artes de la UNLP.</p>
+      <details class="hist"><summary>Conocer su historia <span class="fl" aria-hidden="true">→</span></summary>
       <p>Tocó en distintas agrupaciones de jazz de La Plata hasta grabar «En el filo» con su trío. Después llegaron Argentas Jazz Trío, el dúo con Andrés Beeuwsaert y «Ese Momento», que la llevó por Europa y por el Festival Django de Chile. Cantó como invitada de Louta en el Teatro Vorterix, grabó voces con Lito Vitale y homenajeó a Spinetta junto al ensamble de cuerdas X Strings.</p>
       <p>Su música va del bolero al jazz y a las canciones de América, siempre con el contrabajo como compañero.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -301,22 +346,20 @@ footer a{color:var(--hueso)}
 </section>
 
 <section class="contacto" id="contacto">
-  <div class="w">
-    <h2>Contacto</h2>
-    <p class="lead">Para contrataciones, festivales y prensa.</p>
-    <a class="mail" href="mailto:laraficheramanagement@gmail.com">laraficheramanagement@gmail.com</a>
+  <div class="w cto">
+    <div><h2>Contacto</h2><p class="lead">Para contrataciones, festivales y prensa.</p></div>
+    <div class="m2"><a class="mail" href="mailto:laraficheramanagement@gmail.com"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M3 6.5l9 7 9-7"/></svg>laraficheramanagement@gmail.com</a></div>
     <div class="redes">
-      <a href="https://instagram.com/larafichera" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://open.spotify.com/artist/1dIIkUPdsBOQjjY7lww5HD" target="_blank" rel="noopener">Spotify</a>
-      <a href="https://www.youtube.com/@LaraFichera" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://tiktok.com/@lara.fichera" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.facebook.com/Laraficheraoficial" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://instagram.com/larafichera" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://open.spotify.com/artist/1dIIkUPdsBOQjjY7lww5HD" target="_blank" rel="noopener" aria-label="Spotify"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7 9.6c3.6-1 7.2-.7 10.2.9M7.6 12.8c3-.8 5.8-.5 8.3.8M8.3 15.8c2.3-.5 4.3-.3 6.1.6"/></svg></a>
+      <a href="https://www.youtube.com/@LaraFichera" target="_blank" rel="noopener" aria-label="YouTube"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
+      <a href="https://tiktok.com/@lara.fichera" target="_blank" rel="noopener" aria-label="TikTok"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M13.5 3c.3 2.6 2.1 4.6 5 5"/></svg></a>
+      <a href="https://www.facebook.com/Laraficheraoficial" target="_blank" rel="noopener" aria-label="Facebook"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-8h2.8l.5-3.4h-3.3V7.7c0-1 .4-1.7 1.8-1.7h1.6V3.1C17.4 3 16.6 3 15.6 3 13 3 11.3 4.5 11.3 7.3v2.3H8.5V13h2.8v8"/></svg></a>
     </div>
   </div>
 </section>
 
 <footer><div class="w"><span>© 2026 Lara Fichera</span><span>Hecha con <a href="https://semillaredes.com/" target="_blank" rel="noopener">SemillaIA</a></span></div></footer>
-
 <script>window.LF_R=[{"f":"2019-01-01","ap":true,"lugar":"Thelonious Jazz Club (Festival Django Reinhardt Argentina)","ciudad":"Buenos Aires","pais":"Argentina","proy":"con Félix Candelo Cuarteto","ll":[-34.6,-58.38]},{"f":"2019-01-19","ap":false,"lugar":"Cabo Polonio","ciudad":"Cabo Polonio","pais":"Uruguay","proy":"con Francisco Seglie · voz y guitarra","ll":[-34.4,-53.78]},{"f":"2019-02-27","ap":true,"lugar":"Hostel Albatros","ciudad":"Cabo Polonio","pais":"Uruguay","proy":"con Francisco Seglie","ll":[-34.4,-53.78]},{"f":"2019-05-07","ap":false,"lugar":"Sala Jazzología, Teatro San Martín (XVII Festival Internacional de Jazz Django)","ciudad":"Buenos Aires","pais":"Argentina","proy":"con Francisco Seglie Cuarteto","ll":[-34.6,-58.38]},{"f":"2019-07-10","ap":false,"lugar":"Brow Bar (Ciclo Bepop)","ciudad":"La Plata","pais":"Argentina","proy":"Trío con Andrés Martínez y Pablo Bianchetto (Quirón)","ll":[-34.92,-57.95]},{"f":"2019-08-01","ap":true,"lugar":"Dublín Pub","ciudad":"San Martín de los Andes","pais":"Argentina","proy":"Trío con Nico Vidal y Alejandro Cachú","ll":[-40.16,-71.35]},{"f":"2019-09-01","ap":true,"lugar":"Dublín Pub","ciudad":"San Martín de los Andes","pais":"Argentina","proy":"Jam (Well you needn't)","ll":[-40.16,-71.35]},{"f":"2021-03-09","ap":true,"lugar":"La Vereda","ciudad":"La Plata","pais":"Argentina","proy":"Obra «1 MINUTO» (estreno, 8M)","ll":[-34.92,-57.95]},{"f":"2021-06-01","ap":true,"lugar":"Jazz Café Bar","ciudad":"La Plata","pais":"Argentina","proy":"con Andrés Martínez · voz, contrabajo y piano","ll":[-34.92,-57.95]},{"f":"2021-09-19","ap":false,"lugar":"Estación Provincial","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2021-10-21","ap":false,"lugar":"La Bicicletería Cultural","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2021-11-25","ap":false,"lugar":"","ciudad":"Berisso","pais":"Argentina","proy":"1 Minuto · Frontón Ensamble","ll":[-34.87,-57.88]},{"f":"2021-11-26","ap":false,"lugar":"Teatro UNLP","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2021-12-01","ap":true,"lugar":"Depuramadre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro · con Ibarlin (estreno)","ll":[-34.92,-57.95]},{"f":"2021-12-18","ap":false,"lugar":"Depuramadre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro · con Ibarlin","ll":[-34.92,-57.95]},{"f":"2022-02-19","ap":false,"lugar":"De Pura Madre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2022-02-20","ap":false,"lugar":"","ciudad":"General Madariaga","pais":"Argentina","proy":"1 Minuto (obra teatral-musical)","ll":[-37.0,-57.14]},{"f":"2022-03-01","ap":true,"lugar":"Depuramadre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2022-03-17","ap":false,"lugar":"","ciudad":"Pila","pais":"Argentina","proy":"1 Minuto (obra teatral-musical)","ll":[-36.0,-58.14]},{"f":"2022-03-27","ap":false,"lugar":"Teatro Municipal de Ensenada (Fiesta Regional del Teatro Independiente)","ciudad":"Ensenada","pais":"Argentina","proy":"1 Minuto (obra teatral-musical)","ll":[-34.86,-57.91]},{"f":"2022-04-02","ap":false,"lugar":"Compas","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro","ll":[-34.92,-57.95]},{"f":"2022-04-23","ap":false,"lugar":"De Pura Madre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"1 Minuto (obra teatral-musical, junto a la muestra MUSEUM)","ll":[-34.92,-57.95]},{"f":"2022-04-24","ap":false,"lugar":"La Caipo","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro","ll":[-34.92,-57.95]},{"f":"2022-05-20","ap":false,"lugar":"Teatro de la UNLP","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío · invitados Juan Aguilar, Mariano Meneghini y Marcos Alejo Edward","ll":[-34.92,-57.95]},{"f":"2022-06-10","ap":false,"lugar":"Colegio de Escribanos de La Plata","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2022-07-16","ap":false,"lugar":"Teatro de Cámara de City Bell","ciudad":"City Bell","pais":"Argentina","proy":"Experiencia Inútil Paisaje · Lara Fichera Trío + Dani Zapata","ll":[-34.87,-58.05]},{"f":"2022-08-12","ap":false,"lugar":"Sala del Colegio de Abogados de La Plata","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío · Jazz y más (invitado Néstor Gómez)","ll":[-34.92,-57.95]},{"f":"2022-08-13","ap":false,"lugar":"Depuramadre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"Dúo con Néstor Gómez · invitada María Mollón","ll":[-34.92,-57.95]},{"f":"2022-09-16","ap":false,"lugar":"Hasta Trilce","ciudad":"Buenos Aires","pais":"Argentina","proy":"Sonoro · con Ibarlin","ll":[-34.6,-58.38]},{"f":"2022-11-01","ap":true,"lugar":"Paseo La Plaza – Sala Casals","ciudad":"Buenos Aires","pais":"Argentina","proy":"En el Filo · Lara Fichera Trío","ll":[-34.6,-58.38]},{"f":"2022-11-26","ap":false,"lugar":"Paseo La Plaza (Sala Casals)","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío · presentación de EN EL FILO","ll":[-34.6,-58.38]},{"f":"2022-12-03","ap":false,"lugar":"Sala 420","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío · presentación de EN EL FILO","ll":[-34.92,-57.95]},{"f":"2023-01-29","ap":false,"lugar":"Bebop Club","ciudad":"Buenos Aires","pais":"Argentina","proy":"invitada de Daniel Chappet · Querido Toots","ll":[-34.6,-58.38]},{"f":"2023-02-19","ap":false,"lugar":"Thelonious","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.6,-58.38]},{"f":"2023-03-17","ap":false,"lugar":"Metro Teatro","ciudad":"La Plata","pais":"Argentina","proy":"Juan Falú + Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2023-06-09","ap":false,"lugar":"Virasoro Bar","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.6,-58.38]},{"f":"2023-06-17","ap":false,"lugar":"De Pura Madre Espacio Arte","ciudad":"La Plata","pais":"Argentina","proy":"con Manuel Rubin Color y Andrés Martínez · jazz y dibujo","ll":[-34.92,-57.95]},{"f":"2023-08-25","ap":false,"lugar":"Teatro UNLP","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro","ll":[-34.92,-57.95]},{"f":"2023-09-06","ap":false,"lugar":"Los Discos Parrilla","ciudad":"La Plata","pais":"Argentina","proy":"con Néstor Gómez (ciclo de miércoles)","ll":[-34.92,-57.95]},{"f":"2023-09-15","ap":false,"lugar":"PH Factor","ciudad":"La Plata","pais":"Argentina","proy":"Dúo con Andrés Martinez · voz y contrabajo","ll":[-34.92,-57.95]},{"f":"2023-09-21","ap":false,"lugar":"Astor Birra","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2023-10-07","ap":false,"lugar":"La Mercería Teatro","ciudad":"La Plata","pais":"Argentina","proy":"SONORO · con Ibar Lin","ll":[-34.92,-57.95]},{"f":"2023-10-28","ap":false,"lugar":"","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.92,-57.95]},{"f":"2023-11-10","ap":false,"lugar":"Teatro UNLP","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera Trío · La era del swing","ll":[-34.92,-57.95]},{"f":"2024-03-01","ap":true,"lugar":"Templeton Music Barok","ciudad":"La Plata","pais":"Argentina","proy":"Voz y contrabajo · previo al concierto de Jim Campilongo","ll":[-34.92,-57.95]},{"f":"2024-05-26","ap":false,"lugar":"Festival Internacional de Jazz Django Argentina","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío · invitados Ricardo Pellican y Daniel Chappet","ll":[-34.6,-58.38]},{"f":"2024-05-26","ap":false,"lugar":"Argentina Django Festival","ciudad":"Berazategui","pais":"Argentina","proy":"Festival Django Argentina","ll":[-34.76,-58.21]},{"f":"2024-06-01","ap":true,"lugar":"Café Vinilo","ciudad":"Buenos Aires","pais":"Argentina","proy":"con Andrés Beeuwsaert","ll":[-34.6,-58.38]},{"f":"2024-06-30","ap":true,"lugar":"Templeton Music Barok","ciudad":"Cariló","pais":"Argentina","proy":"Habitat de Mo por Mo (música electroacústica para desfile) y show con Andrés Martinez y Fma Drum","ll":[-37.16,-56.9]},{"f":"2024-08-10","ap":false,"lugar":"Centro Cultural Pasaje Dardo Rocha · Sala Polivalente (ciclo La Plata es Música, «De Rotas Cadenas»)","ciudad":"La Plata","pais":"Argentina","proy":"Lara Fichera · ciclo La Plata es Música","ll":[-34.92,-57.95]},{"f":"2024-09-11","ap":false,"lugar":"Amor de Miércoles","ciudad":"Buenos Aires","pais":"Argentina","proy":"Sindicato Argentino de Boleros","ll":[-34.6,-58.38]},{"f":"2024-09-11","ap":false,"lugar":"Club Ateneo Popular (Ciclo Amor de Miércoles)","ciudad":"La Plata","pais":"Argentina","proy":"invitada del Sindicato Argentino de Boleros","ll":[-34.92,-57.95]},{"f":"2024-09-14","ap":false,"lugar":"La Paila Asociación","ciudad":"Buenos Aires","pais":"Argentina","proy":"La ruta del charango · con Juan Cruz Donati y Carlos Zurdo Álvarez","ll":[-34.6,-58.38]},{"f":"2024-09-18","ap":false,"lugar":"Amor de Miércoles","ciudad":"Buenos Aires","pais":"Argentina","proy":"Sindicato Argentino de Boleros","ll":[-34.6,-58.38]},{"f":"2024-10-01","ap":false,"lugar":"Teatro Argentino de La Plata · Sala Piazzolla","ciudad":"La Plata","pais":"Argentina","proy":"Cuatro contrabajos · invitada de Matías Oliver y BBA UNLP, con Clara Schiavoni y Jeremías Prokopchuk","ll":[-34.92,-57.95]},{"f":"2024-10-01","ap":true,"lugar":"Sala Zitarrosa","ciudad":"Montevideo","pais":"Uruguay","proy":"Orquesta Vanguardia Ikeda","ll":[-34.9,-56.19]},{"f":"2024-11-03","ap":false,"lugar":"Centro Cultural Recoleta (Capilla)","ciudad":"Buenos Aires","pais":"Argentina","proy":"Canciones del mundo y Jazz","ll":[-34.6,-58.38]},{"f":"2024-11-08","ap":false,"lugar":"Teatro de Cámara de City Bell","ciudad":"City Bell","pais":"Argentina","proy":"Canciones del mundo y Jazz · con Andrés Beeuwsaert","ll":[-34.87,-58.05]},{"f":"2024-11-15","ap":false,"lugar":"Nempla","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.6,-58.38]},{"f":"2025-01-04","ap":false,"lugar":"Templeton Music Barok","ciudad":"Cariló","pais":"Argentina","proy":"Lara Fichera","ll":[-37.16,-56.9]},{"f":"2025-01-12","ap":false,"lugar":"Templeton Cariló (Festival de Jazz Cariló)","ciudad":"Cariló","pais":"Argentina","proy":"con Andrés Beeuwsaert","ll":[-37.16,-56.9]},{"f":"2025-02-13","ap":false,"lugar":"Teatro Argentino de La Plata (Terrazas de Verano 2025)","ciudad":"La Plata","pais":"Argentina","proy":"con Andrés Beeuwsaert y Néstor Gómez","ll":[-34.92,-57.95]},{"f":"2025-02-23","ap":false,"lugar":"Bebop Club","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz Trío","ll":[-34.6,-58.38]},{"f":"2025-03-14","ap":false,"lugar":"Centro Cultural Recoleta","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz Trío","ll":[-34.6,-58.38]},{"f":"2025-04-04","ap":false,"lugar":"El Sótano (ciclo EJazz)","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz","ll":[-34.6,-58.38]},{"f":"2025-04-05","ap":false,"lugar":"Alma Club Jazz","ciudad":"San Isidro","pais":"Argentina","proy":"dúo con Pianorne","ll":[-34.47,-58.53]},{"f":"2025-04-21","ap":false,"lugar":"Jazzazza Jazz Club","ciudad":"Murcia","pais":"España","proy":"Ese Momento · gira europea","ll":[37.99,-1.13]},{"f":"2025-04-23","ap":false,"lugar":"Astor","ciudad":"Barcelona","pais":"España","proy":"Ese Momento · gira europea","ll":[41.39,2.17]},{"f":"2025-04-29","ap":false,"lugar":"Open Folk Madrid","ciudad":"Madrid","pais":"España","proy":"Ese Momento · gira europea","ll":[40.42,-3.7]},{"f":"2025-05-01","ap":false,"lugar":"Café El Despertar","ciudad":"Madrid","pais":"España","proy":"Ese Momento · gira europea","ll":[40.42,-3.7]},{"f":"2025-05-04","ap":false,"lugar":"Offene Bühne Basel","ciudad":"Basilea","pais":"Suiza","proy":"Ese Momento · gira europea","ll":[47.56,7.59]},{"f":"2025-05-09","ap":false,"lugar":"Albatros Librería","ciudad":"Ginebra","pais":"Suiza","proy":"Ese Momento · gira europea","ll":[46.2,6.14]},{"f":"2025-05-21","ap":false,"lugar":"","ciudad":"Tenerife","pais":"España","proy":"Ese Momento · gira europea","ll":[28.47,-16.25]},{"f":"2025-05-22","ap":false,"lugar":"","ciudad":"Gran Canaria","pais":"España","proy":"Ese Momento · gira europea","ll":[28.12,-15.43]},{"f":"2025-05-25","ap":false,"lugar":"","ciudad":"Valencia","pais":"España","proy":"Ese Momento · gira europea","ll":[39.47,-0.38]},{"f":"2025-05-31","ap":false,"lugar":"","ciudad":"Berlín","pais":"Alemania","proy":"Ese Momento · gira europea","ll":[52.52,13.4]},{"f":"2025-06-05","ap":false,"lugar":"Velvet","ciudad":"Berlín","pais":"Alemania","proy":"Ese Momento · gira europea","ll":[52.52,13.4]},{"f":"2025-06-06","ap":false,"lugar":"","ciudad":"Berlín","pais":"Alemania","proy":"Ese Momento · gira europea","ll":[52.52,13.4]},{"f":"2025-06-07","ap":false,"lugar":"","ciudad":"Berlín","pais":"Alemania","proy":"Ese Momento · gira europea","ll":[52.52,13.4]},{"f":"2025-06-12","ap":false,"lugar":"Sofar Paris","ciudad":"París","pais":"Francia","proy":"Ese Momento · gira europea","ll":[48.86,2.35]},{"f":"2025-06-14","ap":false,"lugar":"","ciudad":"Perpignan","pais":"Francia","proy":"Ese Momento · gira europea","ll":[42.7,2.9]},{"f":"2025-06-15","ap":false,"lugar":"","ciudad":"Perpignan","pais":"Francia","proy":"Ese Momento · gira europea","ll":[42.7,2.9]},{"f":"2025-06-20","ap":false,"lugar":"","ciudad":"Perpignan","pais":"Francia","proy":"Ese Momento · gira europea","ll":[42.7,2.9]},{"f":"2025-06-21","ap":false,"lugar":"","ciudad":"Perpignan","pais":"Francia","proy":"Ese Momento · gira europea","ll":[42.7,2.9]},{"f":"2025-06-22","ap":false,"lugar":"","ciudad":"Lyon","pais":"Francia","proy":"Ese Momento · gira europea","ll":[45.76,4.84]},{"f":"2025-06-26","ap":false,"lugar":"","ciudad":"Barcelona","pais":"España","proy":"con Andrés Beeuwsaert","ll":[41.39,2.17]},{"f":"2025-06-28","ap":false,"lugar":"","ciudad":"Sevilla","pais":"España","proy":"Ese Momento · gira europea","ll":[37.39,-5.98]},{"f":"2025-06-30","ap":false,"lugar":"","ciudad":"Sanlúcar de Barrameda","pais":"España","proy":"Ese Momento · gira europea (último concierto)","ll":[36.78,-6.35]},{"f":"2025-07-01","ap":true,"lugar":"Sala China Zorrilla","ciudad":"La Plata","pais":"Argentina","proy":"Sonoro · con Ricardo Ibarlin","ll":[-34.92,-57.95]},{"f":"2025-07-19","ap":false,"lugar":"Jazz Voyeur","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz Trío","ll":[-34.6,-58.38]},{"f":"2025-07-31","ap":false,"lugar":"Virasoro Bar","ciudad":"Buenos Aires","pais":"Argentina","proy":"Ese Momento · voz y contrabajo","ll":[-34.6,-58.38]},{"f":"2025-08-02","ap":false,"lugar":"Teatro Vorterix","ciudad":"Buenos Aires","pais":"Argentina","proy":"invitada de Louta","ll":[-34.6,-58.38]},{"f":"2025-08-03","ap":false,"lugar":"Teatro Vorterix","ciudad":"Buenos Aires","pais":"Argentina","proy":"invitada de Louta","ll":[-34.6,-58.38]},{"f":"2025-08-23","ap":false,"lugar":"Sala Astor Piazzolla","ciudad":"Buenos Aires","pais":"Argentina","proy":"con Andrés Beeuwsaert","ll":[-34.6,-58.38]},{"f":"2025-09-01","ap":true,"lugar":"Bestia de la Música (Trash, El Choque Urbano)","ciudad":"Buenos Aires","pais":"Argentina","proy":"invitada de El Choque Urbano · Trash","ll":[-34.6,-58.38]},{"f":"2025-09-26","ap":false,"lugar":"El Choque Urbano","ciudad":"Buenos Aires","pais":"Argentina","proy":"invitada de El Choque Urbano","ll":[-34.6,-58.38]},{"f":"2025-10-09","ap":false,"lugar":"Teatro Municipal (Festival Django CL)","ciudad":"Valparaíso","pais":"Chile","proy":"Lara Fichera & Ricardo Pellican","ll":[-33.05,-71.62]},{"f":"2025-10-10","ap":false,"lugar":"Casa de la Cultura (Festival Django CL)","ciudad":"Rancagua","pais":"Chile","proy":"Lara Fichera – Ricardo Pellican – Néstor Gómez","ll":[-34.17,-70.74]},{"f":"2025-10-11","ap":false,"lugar":"Club de Jazz (Festival Django CL)","ciudad":"Santiago","pais":"Chile","proy":"Lara Fichera – Néstor Gómez","ll":[-33.45,-70.67]},{"f":"2025-10-12","ap":false,"lugar":"GAM – Sala A1 (Festival Django CL)","ciudad":"Santiago","pais":"Chile","proy":"Lara Fichera & Néstor Gómez","ll":[-33.45,-70.67]},{"f":"2025-12-18","ap":false,"lugar":"Conventillo Cultural Abasto","ciudad":"Buenos Aires","pais":"Argentina","proy":"Ese Momento · dúo con Daniela Zapata (proyecciones analógicas)","ll":[-34.6,-58.38]},{"f":"2025-12-18","ap":false,"lugar":"Conventillo Cultural La Basto","ciudad":"La Plata","pais":"Argentina","proy":"Ese Momento · dúo con Daniela Zapata","ll":[-34.92,-57.95]},{"f":"2026-01-17","ap":false,"lugar":"Club Vermut","ciudad":"Cariló","pais":"Argentina","proy":"con Andrés Beeuwsaert","ll":[-37.16,-56.9]},{"f":"2026-01-31","ap":false,"lugar":"Bebop Club","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz Trío","ll":[-34.6,-58.38]},{"f":"2026-02-11","ap":false,"lugar":"The Lift","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz Trío","ll":[-34.6,-58.38]},{"f":"2026-02-21","ap":false,"lugar":"Salón Dorado","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz Trío","ll":[-34.6,-58.38]},{"f":"2026-02-25","ap":false,"lugar":"La Fábrica en Vivo","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz Trío","ll":[-34.6,-58.38]},{"f":"2026-04-12","ap":false,"lugar":"Anfiteatro del Parque Centenario","ciudad":"Buenos Aires","pais":"Argentina","proy":"Argentas Jazz","ll":[-34.6,-58.38]},{"f":"2026-05-01","ap":false,"lugar":"Thelonious","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío con Ricardo Pellican invitado (24° Festival Internacional de Jazz Django Argentina)","ll":[-34.6,-58.38]},{"f":"2026-05-03","ap":false,"lugar":"Centro Cultural Recoleta","ciudad":"Buenos Aires","pais":"Argentina","proy":"Ese Momento · voz y contrabajo","ll":[-34.6,-58.38]},{"f":"2026-05-29","ap":false,"lugar":"La Casa del Piano Esquel","ciudad":"Esquel","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-42.91,-71.32]},{"f":"2026-05-30","ap":false,"lugar":"Arcos al Sur","ciudad":"Trevelin","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-43.09,-71.46]},{"f":"2026-05-31","ap":false,"lugar":"Lote 1 Fábrica de Arte / Groove Fela","ciudad":"Puerto Madryn","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-42.77,-65.04]},{"f":"2026-06-01","ap":true,"lugar":"Arcos al Sur","ciudad":"Trevelin","pais":"Argentina","proy":"con Andrés Beeuwsaert","ll":[-43.09,-71.46]},{"f":"2026-06-02","ap":false,"lugar":"Fidel Café Concert","ciudad":"Trelew","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-43.25,-65.31]},{"f":"2026-06-04","ap":false,"lugar":"Centro Cultural Provincial","ciudad":"Rawson","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-43.3,-65.1]},{"f":"2026-06-06","ap":false,"lugar":"Centro Cultural Rada Tilly","ciudad":"Rada Tilly","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-45.93,-67.55]},{"f":"2026-06-07","ap":false,"lugar":"Collage Cultural","ciudad":"Comodoro Rivadavia","pais":"Argentina","proy":"Gira Patagónica · con Andrés Beeuwsaert","ll":[-45.86,-67.48]},{"f":"2026-07-26","ap":false,"lugar":"Desafinado Club","ciudad":"City Bell","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.87,-58.05]},{"f":"2026-08-09","ap":false,"lugar":"Thelonious","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío con Andrés Martínez, Carto Brandán y Marcos Alejo Edward","ll":[-34.6,-58.38]},{"f":"2026-08-30","ap":false,"lugar":"Desafinado Club","ciudad":"City Bell","pais":"Argentina","proy":"Lara Fichera Trío con invitado Marcos Alejo Edward","ll":[-34.87,-58.05]},{"f":"2026-10-03","ap":false,"lugar":"Casa de la Cultura","ciudad":"Buenos Aires","pais":"Argentina","proy":"Kamikaze · homenaje a Spinetta con X Strings (ciclo Íconos del Rock Nacional)","ll":[-34.6,-58.38]},{"f":"2026-10-17","ap":false,"lugar":"Desafinado Club","ciudad":"City Bell","pais":"Argentina","proy":"Lara Fichera Trío (con Carto Brandán y Andrés Martínez)","ll":[-34.87,-58.05]},{"f":"2026-10-23","ap":false,"lugar":"Casa de la Cultura","ciudad":"Buenos Aires","pais":"Argentina","proy":"Federico Pereiro Quinteto · Historias de Tango","ll":[-34.6,-58.38]},{"f":"2026-10-24","ap":false,"lugar":"Íconos del Rock · Especial Charly García","ciudad":"Buenos Aires","pais":"Argentina","proy":"invitada de X Strings Ensamble","ll":[-34.6,-58.38]},{"f":"2026-10-30","ap":false,"lugar":"Centro Cultural Borges","ciudad":"Buenos Aires","pais":"Argentina","proy":"Lara Fichera Trío","ll":[-34.6,-58.38]},{"f":"2026-12-06","ap":false,"lugar":"Centro Cultural Victoria Ocampo – Villa Victoria","ciudad":"Mar del Plata","pais":"Argentina","proy":"Ese Momento · voz y contrabajo","ll":[-38.0,-57.56]},{"f":"2026-12-19","ap":false,"lugar":"Casa de la Cultura","ciudad":"Buenos Aires","pais":"Argentina","proy":"FESTIBEAT · invitada","ll":[-34.6,-58.38]},{"f":"2026-12-20","ap":false,"lugar":"Desafinado Club","ciudad":"City Bell","pais":"Argentina","proy":"Lara Fichera & Néstor Gómez · voz, contrabajo y guitarra","ll":[-34.87,-58.05]}];</script>
 <script>
 (function(){
@@ -374,6 +417,10 @@ f.addEventListener('submit',function(e){e.preventDefault();var v=f.dato.value.tr
  fetch('https://vm.semillaredes.com/web/avisos-fechas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:'lara-fichera',mail:mail,wa:wa})})
  .then(function(r){return r.json()}).then(function(d){b.disabled=false;if(d&&d.ok){m.textContent='Listo. Te avisamos cuando haya fecha cerca tuyo.';f.dato.value='';if(window.fbq)fbq('track','Lead')}else{m.textContent=(d&&d.error)||'No se pudo enviar. Probá de nuevo.'}})
  .catch(function(){b.disabled=false;m.textContent='No se pudo enviar. Probá de nuevo.'})})})();
+</script>
+<script>
+(function(){var t=document.getElementById('tema'),p=document.getElementById('pant');if(!t||!p)return;
+ t.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+t.dataset.v+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=t.getAttribute('aria-label');p.appendChild(f);p.hidden=false;t.hidden=true;if(window.fbq)fbq('trackCustom','ClicPlataforma',{plataforma:'YouTube'})},{once:true})})();
 </script>
 <script src="https://vm.semillaredes.com/web/editor.js" defer></script>
 <script src="https://semillaredes.com/assets/idioma.js" defer></script>
