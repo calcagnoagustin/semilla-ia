@@ -45,6 +45,10 @@ footer{text-align:center;color:var(--suave);font-size:13.5px;padding:28px 24px c
 footer a{color:var(--suave)}
 @media(min-width:820px){.sobre{grid-template-columns:180px 1fr;gap:48px}.sobre .av{width:180px;height:180px}.gal{gap:10px}}
 </style>
+<!-- Píxel de Meta de Uriel (ID que pasó por el chat, 24/12/2026) -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1707833119391972');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.fbq)return;var h=a.href,p=/spotify/.test(h)?'Spotify':/youtu/.test(h)?'YouTube':/instagram/.test(h)?'Instagram':/tiktok/.test(h)?'TikTok':/wa\.me|whatsapp/.test(h)?'WhatsApp':/music\.apple/.test(h)?'Apple Music':'';if(p)fbq('trackCustom','ClicPlataforma',{plataforma:p})},true);</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1707833119391972&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 <header class="hero" data-b="1">
